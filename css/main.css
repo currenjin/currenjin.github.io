@@ -228,6 +228,9 @@ details[open] summary .entry-title::after { content:" −"; }
 .mixed-children .catalog-row { grid-template-columns:42px minmax(0,1fr); }
 .mixed-children .catalog-row:last-child { padding-bottom:0; }
 .catalog-summary { display:block; margin-top:6px; color:var(--muted); font:14px/1.6 var(--sans); }
+.short-post-body p { white-space:pre-line; overflow-wrap:anywhere; }
+.catalog-summary.short-post-body { margin-top:0; }
+.catalog-summary.short-post-body > :first-child { margin-top:0; }
 .article-kicker { display:flex; align-items:center; gap:7px; }
 .article-title-row { position:relative; display:flex; align-items:baseline; gap:8px; width:fit-content; max-width:100%; }
 .article-title-row h1 { min-width:0; }

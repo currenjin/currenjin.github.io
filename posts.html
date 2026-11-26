@@ -10,7 +10,11 @@ permalink: /posts/
   <div class="catalog mixed-archive">
     {% for entry in site.archive_catalog %}
     <article class="catalog-row"{% if entry.kind == 'series' %} id="{{ entry.book.id }}"{% endif %}>
+      {% if entry.kind == 'article' and entry.document.format == 'short' %}
+      <a class="date" href="{{ entry.document.url | relative_url }}"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%y-%m-%d' }}</time></a>
+      {% else %}
       <time class="date" datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%y-%m-%d' }}</time>
+      {% endif %}
       <div class="catalog-title-cell">
       {% if entry.kind == 'series' %}{% assign book = entry.book %}
         <details class="archive-topic">
@@ -18,9 +22,10 @@ permalink: /posts/
           <div class="mixed-children">{% include book-toc.html book=book variant="catalog" %}</div>
         </details>
       {% else %}{% assign post = entry.document %}
-        <div class="catalog-title-row"><a class="catalog-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></div>
         {% if post.format == 'short' %}
-        <div class="catalog-summary">{{ post.content }}</div>
+        <div class="catalog-summary short-post-body">{{ post.content }}</div>
+        {% else %}
+        <div class="catalog-title-row"><a class="catalog-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></div>
         {% endif %}
       {% endif %}
       </div>

@@ -106,3 +106,23 @@ module CanonicalArchive
     end
   end
 end
+
+module ShortPostTypography
+  def convert(content)
+    return super unless document.is_a?(Jekyll::Document) &&
+                        document.collection.label == 'post' && document.data['format'] == 'short'
+
+    options = site.config.fetch('kramdown').merge(
+      'typographic_symbols' => { hellip: '...', ndash: '--', mdash: '---', laquo: '<<', raquo: '>>' }
+    )
+    # Jekyll's Markdown cache keys only on the input, not parser options.
+    converters.reduce(content) do |output, converter|
+      if converter.is_a?(Jekyll::Converters::Markdown)
+        converter = Jekyll::Converters::Markdown::KramdownParser.new(site.config.merge('kramdown' => options))
+      end
+      converter.convert(output)
+    end
+  end
+end
+
+Jekyll::Renderer.prepend(ShortPostTypography) if defined?(Jekyll::Renderer)

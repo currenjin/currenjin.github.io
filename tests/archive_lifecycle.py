@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory(prefix='archive-lifecycle-') as tmp:
         (root / f'_post/{slug}.md').write_text(
             f'---\ntitle: {slug}\npublic: {str(public).lower()}\n'
             f'date: 2026-01-03\nupdated: 2026-01-03\n{format_line}---\n\n'
-            f'**Body of {slug}.**\n\n[Fixture link](/posts/).\n', encoding='utf-8',
+            f'**Body of {slug}.**\n\n[Fixture link](/posts/)...\n', encoding='utf-8',
         )
     book = [{'id':'lifecycle','title':'Lifecycle fixture','intro':'Fixture only','public':True,'chapters':[{'id':'first','state':'published'}, {'id':'plan','state':'planned','title':'Planned fixture'}, {'id':'secret','state':'published'}, {'id':'future','state':'published'}, {'id':'draft','state':'published'}, {'id':'unpublished','state':'published'}, {'id':'last','state':'published'}]}]
     metadata = root / '_data/post_books.yml'
@@ -52,13 +52,22 @@ with tempfile.TemporaryDirectory(prefix='archive-lifecycle-') as tmp:
     posts = (site / 'posts/index.html').read_text()
     assert 'Lifecycle fixture' in posts
     assert '<strong>Body of short-lifecycle-public.</strong>' in posts, 'Public short Post must show its rendered body in the list'
-    assert '<a href="/posts/">Fixture link</a>' in posts
+    assert 'class="date" href="/posts/short-lifecycle-public/"' in posts, 'A short Post links to its detail page from its date, not a title'
+    assert '>short-lifecycle-public</a>' not in posts
+    short_detail = (site / 'posts/short-lifecycle-public/index.html').read_text()
+    assert '<h1' not in short_detail and 'Body of short-lifecycle-public.' in short_detail
+    assert '<h1>long-lifecycle-public</h1>' in (site / 'posts/long-lifecycle-public/index.html').read_text()
+    home = (site / 'index.html').read_text()
+    assert '>short-lifecycle-public<' not in home and 'Body of short-lifecycle-public.' in home
+    assert '<a href="/posts/">Fixture link</a>...' in posts
+    assert '<a href="/posts/">Fixture link</a>...' in short_detail
     assert posts.index('short-lifecycle-public') < posts.index('Lifecycle fixture')
     assert 'long-lifecycle-public' in posts and 'Body of long-lifecycle-public.' not in posts
     assert 'short-lifecycle-private' not in posts
     assert not (site / 'posts/short-lifecycle-private/index.html').exists()
     assert (site / 'posts/short-lifecycle-public/index.html').exists()
-    assert any(x['url'] == '/posts/short-lifecycle-public/' for x in index)
+    short_result = next(x for x in index if x['url'] == '/posts/short-lifecycle-public/')
+    assert short_result['title'] == '2026-01-03' and 'Body of short-lifecycle-public.' in short_result['summary']
     assert all('short-lifecycle-private' not in x['url'] for x in index)
     # Complete withdrawal: a public chapter cannot escape a private book.
     book[0]['public'] = False

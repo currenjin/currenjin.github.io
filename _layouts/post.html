@@ -5,13 +5,13 @@ layout: default
 <main id="main" class="article-page wiki-article post-article">
   <header class="article-head">
     <div class="eyebrow article-kicker"><a href="{{ '/posts/' | relative_url }}">post</a>{% if page.archive_book %} · <a href="{{ page.archive_book.url | relative_url }}">{{ page.archive_book.title | escape }}</a>{% endif %}</div>
-    <div class="article-title-row"><h1>{{ page.title | escape }}</h1></div>
+    {% unless page.format == 'short' %}<div class="article-title-row"><h1>{{ page.title | escape }}</h1></div>{% endunless %}
     {% if page.summary %}<p class="summary">{{ page.summary | escape }}</p>{% endif %}
     <p class="article-meta">created {{ page.date | date: '%Y.%m.%d' }} · updated {{ page.updated | default: page.date | date: '%Y.%m.%d' }}</p>
     {% if page.source_url %}<p class="article-meta">원문: <a href="{{ page.source_url | escape }}" rel="noopener noreferrer">{{ page.source_name | default: '출처' | escape }}</a> · {{ page.source_date | date: '%Y.%m.%d' }}</p>{% endif %}
   </header>
   {% include reading-series.html %}
-  <div class="article-layout article-layout--single"><article class="prose">{{ content | article_toc: page.toc }}</article></div>
+  <div class="article-layout article-layout--single"><article class="prose{% if page.format == 'short' %} short-post-body{% endif %}">{{ content | article_toc: page.toc }}</article></div>
   {% include reading-chapter-nav.html %}
   {% unless page.reading_series %}<p class="post-chapter-nav"><a href="{{ '/posts/' | relative_url }}">Post 목록</a></p>{% endunless %}
 </main>
