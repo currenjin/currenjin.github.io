@@ -1,5 +1,14 @@
 [
   {
+    "title": "Rust 기본기",
+    "url": "/wiki/rust",
+    "updated": "2026-11-26",
+    "summary": "숫자 토큰 입력 예제 하나를 따라가며 소유권·빌림·수명에서 Option·Result까지 Rust 기본기를 설명한다.",
+    "tags": "programming, engineering",
+    "source": "Wiki",
+    "external": false
+  },
+  {
     "title": "Kafka",
     "url": "/wiki/kafka",
     "updated": "2026-11-04",

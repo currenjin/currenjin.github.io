@@ -69,6 +69,7 @@ regenerate: true
 * [[designing-data-intensive-applications]]
 * [[building-microservices]]
 * [[programming-language]]
+* [[rust]]
 * [[sre-google]]
 * [[opencode]]
 * [[openclaw]]
