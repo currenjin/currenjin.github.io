@@ -9,6 +9,9 @@ summary: PostgreSQL 17의 논리 복제가 WAL의 변경을 다른 서버의 테
 public : true
 toc    : true
 latex  : false
+ai:
+  level: generated
+  reviewed: false
 ---
 * TOC
 {:toc}
