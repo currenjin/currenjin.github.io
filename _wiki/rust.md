@@ -9,6 +9,9 @@ public: true
 parent: [[index]]
 latex: false
 summary: 숫자 토큰 입력 예제 하나를 따라가며 소유권·빌림·수명에서 Option·Result까지 Rust 기본기를 설명한다.
+ai:
+  level: generated
+  reviewed: false
 ---
 
 * TOC
