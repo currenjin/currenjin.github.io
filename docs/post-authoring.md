@@ -22,6 +22,12 @@ public: false
 
 초안은 `public: false`로 유지한다. 검토 후 `public: true`로 바꾼다. `public`은 YAML 불리언이어야 한다(문자열 `"true"`는 공개되지 않는다). `published: false` 또는 `draft: true`도 공개를 막는다. `date`와 `updated`가 빌드 시각보다 미래이거나 `updated < date`이면 출력·Home·Post·검색에서 모두 제외한다. 날짜가 없거나 잘못되어도 공개되지 않는다. 원문 이관 글은 `source_name`, `source_url`, `source_date`로 출처와 원래 날짜를 보존한다.
 
+### 짧은 글
+
+독립 글과 같은 `_post/<slug>.md`에 한 편씩 작성하고, 프론트매터에 `format: short`를 추가한다. 본문은 한두 문장을 권장하며 공백 포함 최대 300자를 작성 기준으로 삼는다. 사이트가 길이를 검사하거나 본문을 자르지는 않는다.
+
+공개하면 `/posts/`의 기존 목록에서 발행일 순으로 다른 글과 함께 표시된다. 목록에 본문 전체를 보여주며, 제목을 누르면 기존 독립 글과 같은 주소에서 읽을 수 있다. 공개 조건은 독립 글과 같다.
+
 ## 책과 장
 
 1. `_data/post_books.yml`에 책을 추가한다. `id`는 영문 소문자·숫자·하이픈만 사용하고 중복 없이 고정한다. `title`과 `intro`를 작성한다.

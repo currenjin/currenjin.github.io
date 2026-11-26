@@ -19,6 +19,9 @@ permalink: /posts/
         </details>
       {% else %}{% assign post = entry.document %}
         <div class="catalog-title-row"><a class="catalog-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></div>
+        {% if post.format == 'short' %}
+        <div class="catalog-summary">{{ post.content }}</div>
+        {% endif %}
       {% endif %}
       </div>
     </article>

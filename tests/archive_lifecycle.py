@@ -17,6 +17,16 @@ with tempfile.TemporaryDirectory(prefix='archive-lifecycle-') as tmp:
         if title == 'future':
             text = text.replace('2026-01-01', '2099-01-01').replace('2026-01-02', '2099-01-02')
         (chapters / (title + '.md')).write_text(text)
+    for slug, format_line, public in [
+        ('short-lifecycle-public', 'format: short\n', True),
+        ('long-lifecycle-public', '', True),
+        ('short-lifecycle-private', 'format: short\n', False),
+    ]:
+        (root / f'_post/{slug}.md').write_text(
+            f'---\ntitle: {slug}\npublic: {str(public).lower()}\n'
+            f'date: 2026-01-03\nupdated: 2026-01-03\n{format_line}---\n\n'
+            f'**Body of {slug}.**\n\n[Fixture link](/posts/).\n', encoding='utf-8',
+        )
     book = [{'id':'lifecycle','title':'Lifecycle fixture','intro':'Fixture only','public':True,'chapters':[{'id':'first','state':'published'}, {'id':'plan','state':'planned','title':'Planned fixture'}, {'id':'secret','state':'published'}, {'id':'future','state':'published'}, {'id':'draft','state':'published'}, {'id':'unpublished','state':'published'}, {'id':'last','state':'published'}]}]
     metadata = root / '_data/post_books.yml'
     metadata.write_text(json.dumps(book))
@@ -28,7 +38,7 @@ with tempfile.TemporaryDirectory(prefix='archive-lifecycle-') as tmp:
         return root / '_site'
     site = build()
     index = json.loads((site / 'search-index.json').read_text())
-    assert sum('lifecycle' in x['url'] for x in index) == 3
+    assert sum('/lifecycle/' in x['url'] or x['url'].endswith('#lifecycle') for x in index) == 3
     for title in ['secret','future','draft','unpublished','orphan']:
         assert not (site / f'posts/chapters/lifecycle/{title}/index.html').exists()
         assert all(title not in x['url'] for x in index)
@@ -39,12 +49,23 @@ with tempfile.TemporaryDirectory(prefix='archive-lifecycle-') as tmp:
     assert 'href="/posts/chapters/lifecycle/first/" aria-current="page"' in first
     assert '다음 장 · last' in first and '이전 장 · first' in last
     assert 'book-toc-lifecycle' in (site / 'index.html').read_text()
-    assert 'Lifecycle fixture' in (site / 'posts/index.html').read_text()
+    posts = (site / 'posts/index.html').read_text()
+    assert 'Lifecycle fixture' in posts
+    assert '<strong>Body of short-lifecycle-public.</strong>' in posts, 'Public short Post must show its rendered body in the list'
+    assert '<a href="/posts/">Fixture link</a>' in posts
+    assert posts.index('short-lifecycle-public') < posts.index('Lifecycle fixture')
+    assert 'long-lifecycle-public' in posts and 'Body of long-lifecycle-public.' not in posts
+    assert 'short-lifecycle-private' not in posts
+    assert not (site / 'posts/short-lifecycle-private/index.html').exists()
+    assert (site / 'posts/short-lifecycle-public/index.html').exists()
+    assert any(x['url'] == '/posts/short-lifecycle-public/' for x in index)
+    assert all('short-lifecycle-private' not in x['url'] for x in index)
     # Complete withdrawal: a public chapter cannot escape a private book.
     book[0]['public'] = False
     metadata.write_text(json.dumps(book))
     site = build()
     assert 'Lifecycle fixture' not in (site / 'posts/index.html').read_text()
     assert not (site / 'posts/chapters/lifecycle').exists()
-    assert all('lifecycle' not in x['url'] for x in json.loads((site / 'search-index.json').read_text()))
+    assert all('/lifecycle/' not in x['url'] and not x['url'].endswith('#lifecycle')
+               for x in json.loads((site / 'search-index.json').read_text()))
     print('PASS real-build lifecycle: publication, planned TOC, draft/orphan exclusion, chapter navigation, search, complete withdrawal')
