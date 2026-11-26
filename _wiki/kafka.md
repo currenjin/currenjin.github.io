@@ -2169,6 +2169,8 @@ Connect REST는 기본적으로 보호되지 않는다. 네트워크 접근 제�
 
 가상의 주문 DB를 외부 서비스로 복제한다고 하자. “주문 테이블을 Kafka로 옮긴다”는 설명만으로는 방식이 정해지지 않는다. 현재 상태를 주기적으로 맞추려는지, 중간 상태를 포함한 모든 변경을 전달하려는지, 삭제와 초기 적재를 어떻게 다룰지가 다르다.
 
+PostgreSQL이 WAL에서 변경을 읽어 다른 PostgreSQL 테이블에 적용하는 과정은 [PostgreSQL 논리 복제](/wiki/postgresql-logical-replication/)에서 따로 다룬다.
+
 ### 먼저 현재 상태와 변경 이력을 구분한다
 
 Polling은 일정 간격으로 현재 테이블을 조회하는 방식이고, CDC(Change Data Capture)는 DB의 변경을 포착하는 접근이다. 이 장에서는 DB가 제공하는 변경 로그를 따라 읽는 CDC를 다룬다.

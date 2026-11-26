@@ -84,6 +84,7 @@ regenerate: true
 * [[three-color-pen-study]]
 * [[knou]]
 * [[kafka]]
+* [[postgresql-logical-replication]]
 * [[grpc]]
 * [[distributed-transaction]]
 * [[building-evolutionary-architectures]]

@@ -1,5 +1,14 @@
 [
   {
+    "title": "PostgreSQL 논리 복제",
+    "url": "/wiki/postgresql-logical-replication",
+    "updated": "2026-11-26",
+    "summary": "PostgreSQL 17의 논리 복제가 WAL의 변경을 다른 서버의 테이블에 반영하는 과정과 보장 범위, slot 운영과 진단을 재고 테이블 예제로 설명한다.",
+    "tags": "database, engineering",
+    "source": "Wiki",
+    "external": false
+  },
+  {
     "title": "Rust 기본기",
     "url": "/wiki/rust",
     "updated": "2026-11-26",
