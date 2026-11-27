@@ -1,5 +1,6 @@
 """Real Jekyll publication lifecycle in a disposable copy; never adds public samples."""
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -59,6 +60,17 @@ with tempfile.TemporaryDirectory(prefix='archive-lifecycle-') as tmp:
     assert '<h1>long-lifecycle-public</h1>' in (site / 'posts/long-lifecycle-public/index.html').read_text()
     home = (site / 'index.html').read_text()
     assert '>short-lifecycle-public<' not in home and 'Body of short-lifecycle-public.' in home
+    body_pattern = r'<div class="catalog-summary short-post-body">(.*?)</div>'
+    home_row = next(row for row in re.findall(r'<article\b.*?</article>', home, re.S)
+                    if 'href="/posts/short-lifecycle-public/"' in row)
+    post_row = next(row for row in re.findall(r'<article\b.*?</article>', posts, re.S)
+                    if 'href="/posts/short-lifecycle-public/"' in row)
+    home_body = re.search(body_pattern, home_row, re.S)
+    post_body = re.search(body_pattern, post_row, re.S)
+    assert home_body and post_body and home_body[1] == post_body[1], 'Home must show the same full rendered body as Post'
+    assert re.search(r'<a class="date" href="/posts/short-lifecycle-public/"><time datetime="2026-01-03">[^<]+</time></a>', home_row)
+    assert home_row.index('</a>') < home_body.start() and 'data-kind="post"' in home_row
+    assert 'short-lifecycle-private' not in home
     assert '<a href="/posts/">Fixture link</a>...' in posts
     assert '<a href="/posts/">Fixture link</a>...' in short_detail
     assert posts.index('short-lifecycle-public') < posts.index('Lifecycle fixture')

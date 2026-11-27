@@ -44,7 +44,15 @@ title: ""
     </article>
   {% endfor %}
   {% for post in site.archive_articles %}
-    <article class="entry" data-filter-item data-kind="post" data-date="{{ post.date | date: '%Y-%m-%d' }}"><a class="entry-link" href="{{ post.url | relative_url }}"><time class="date">{{ post.date | date: '%y-%m-%d' }}</time><span class="kind">post</span><span class="entry-title">{% if post.format == 'short' %}{{ post.content | strip_html | normalize_whitespace | truncate: 80 | escape }}{% else %}{{ post.title | escape }}{% if post.summary and post.summary != '' %}<small>{{ post.summary | escape }}</small>{% endif %}{% endif %}</span></a></article>
+    <article class="entry" data-filter-item data-kind="post" data-date="{{ post.date | date: '%Y-%m-%d' }}">
+      {% if post.format == 'short' %}
+      <a class="date" href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%y-%m-%d' }}</time></a>
+      <span class="kind">post</span>
+      <div class="catalog-summary short-post-body">{{ post.content }}</div>
+      {% else %}
+      <a class="entry-link" href="{{ post.url | relative_url }}"><time class="date">{{ post.date | date: '%y-%m-%d' }}</time><span class="kind">post</span><span class="entry-title">{{ post.title | escape }}{% if post.summary and post.summary != '' %}<small>{{ post.summary | escape }}</small>{% endif %}</span></a>
+      {% endif %}
+    </article>
   {% endfor %}
   </div>
   <p class="empty" data-empty>표시할 기록이 없습니다.</p>

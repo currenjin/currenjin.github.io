@@ -231,6 +231,7 @@ details[open] summary .entry-title::after { content:" −"; }
 .short-post-body p { white-space:pre-line; overflow-wrap:anywhere; }
 .catalog-summary.short-post-body { margin-top:0; }
 .catalog-summary.short-post-body > :first-child { margin-top:0; }
+.home .entry > .short-post-body { grid-column:3; min-width:0; }
 .article-kicker { display:flex; align-items:center; gap:7px; }
 .article-title-row { position:relative; display:flex; align-items:baseline; gap:8px; width:fit-content; max-width:100%; }
 .article-title-row h1 { min-width:0; }
@@ -394,6 +395,7 @@ footer { padding:30px 26px; color:var(--muted); font:11px/1.5 var(--sans); }
   .date { grid-column:1; grid-row:1; }
   .kind { grid-column:2; grid-row:1; }
   .entry-title { grid-column:2; grid-row:2; font-size:18px; line-height:1.24; }
+  .home .entry > .short-post-body { grid-column:2; grid-row:2; }
   .review-line { grid-column:2; grid-row:2; gap:10px; }
   .review-line .entry-title { grid-column:auto; grid-row:auto; }
   details.entry { margin-bottom:24px; }
