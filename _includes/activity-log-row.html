@@ -1,5 +1,5 @@
 {% assign activity = include.activity %}
-{% assign achievement_results = '1st Place|Top 6 Finalist|Encouragement Award|Gold Medal|Silver Medal' | split: '|' %}
+{% assign achievement_results = '1st Place|Top 6 Finalist|Tech Innovator Recognition|Encouragement Award|Gold Medal|Silver Medal' | split: '|' %}
 {% assign position_results = 'Software Engineer|CEO & Co-Founder|Tech Lead, Freelancer|Network Engineer' | split: '|' %}
 <article class="entry" id="{{ activity.id | escape }}" data-filter-item data-kind="log" data-date="{{ activity.date }}">
   {% if activity.project_url %}<a class="entry-link" href="{{ activity.project_url | escape }}">{% endif %}
