@@ -34,16 +34,27 @@ module ActivityLog
       if row['result'].is_a?(String) && !row['result'].strip.empty?
         item['result'] = row['result']
       end
-      begin
-        url = URI.parse(row['project_url'].to_s)
-        if url.is_a?(URI::HTTPS) && url.host && !url.host.empty? && !url.userinfo
-          item['project_url'] = url.to_s
+      project_url = https_url(row['project_url'])
+      item['project_url'] = project_url if project_url
+      event_url = https_url(row['event_url'])
+      project_name = row['project_name']
+      if event_url && project_url && project_name.is_a?(String) && !project_name.strip.empty?
+        event_name = item['title'].delete_suffix(" - #{project_name}")
+        if event_name != item['title'] && !event_name.strip.empty?
+          item.merge!('event_url'=>event_url, 'event_name'=>event_name, 'project_name'=>project_name)
         end
-      rescue URI::InvalidURIError
-        # Keep the entry, but never render an unsafe optional project link.
       end
       item
     end.compact.sort_by { |item| item['date'] }.reverse
+  end
+
+  def self.https_url(value)
+    return unless value.is_a?(String)
+
+    url = URI.parse(value)
+    url.to_s if url.is_a?(URI::HTTPS) && url.host && !url.host.empty? && !url.userinfo
+  rescue URI::InvalidURIError
+    nil
   end
 
   class Generator < Jekyll::Generator

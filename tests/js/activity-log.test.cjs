@@ -24,7 +24,7 @@ test('Home, log archive and search use only the publication-safe activity view',
   assert.match(row, /activity\.summary \| escape/);
   assert.match(row, /<a class="entry-link" href="\{\{ activity\.project_url \| escape \}\}">/);
   assert.ok(row.indexOf('<a class="entry-link"') < row.indexOf('<time'), 'Link wraps date, title and summary');
-  assert.ok(row.indexOf('</a>') > row.indexOf('activity.summary | escape'), 'Summary is part of the clickable row');
+  assert.ok(row.lastIndexOf('</a>') > row.indexOf('activity.summary | escape'), 'Summary is part of the clickable row');
   assert.match(read('css/main.css'), /\.entry\[data-kind="log"\] > \.entry-link\s*\{[^}]*display:grid/, 'A linked log keeps a focusable layout box');
 });
 

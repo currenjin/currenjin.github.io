@@ -3,7 +3,9 @@
   public: true
   title: NASA Space Apps Seoul 2026 - Areographic
   result: Tech Innovator Recognition
-  project_url: https://www.spaceappschallenge.org/2026/find-a-team/sagan-inspire-me/
+  event_url: https://nasaspaceappskr.org/2026/ko/
+  project_name: Areographic
+  project_url: https://github.com/team-navis/Areographic
 
 - id: golden-sea
   date: "2026-10-18"

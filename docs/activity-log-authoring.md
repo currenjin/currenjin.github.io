@@ -22,6 +22,7 @@
 - `draft: true`, `published: false`, 유효하지 않은 날짜·월·연도는 공개를 막는다. 미래 날짜는 공개를 막지 않으며 Home, `/log/`, 검색에 동일하게 표시한다. 이 예외는 Log에만 적용하고 Post·Wiki의 출판 기준은 바꾸지 않는다.
 - 예정 활동은 `result: Upcoming`으로 완료한 활동과 구분한다. 여러 날 행사라면 `date`에는 시작일을 쓰며 설명은 필수가 아니다. 날짜가 지나도 `Participant`나 수상 결과로 자동 전환하지 않으며 실제 참여·결과가 확인된 뒤 수정한다.
 - `project_url`은 선택 사항이다. 사용자 정보가 없는 HTTPS URL이 있으면 날짜, 제목, 결과, 요약을 포함한 행을 클릭해 이동한다. 링크가 없으면 일반 텍스트로 남는다. 이미지를 임의로 추가하지 않는다.
+- 행사명과 프로젝트명을 따로 연결하는 행은 `event_url`, `project_name`, `project_url`을 적는다. 두 URL은 사용자 정보가 없는 HTTPS여야 하고 `title`은 `행사명 - 프로젝트 이름`으로 끝부분의 프로젝트명이 `project_name`과 일치해야 한다. 조건에 맞는 행은 제목 안에 두 링크를 표시하고 기존 행 전체 링크를 사용하지 않는다.
 - `result`는 선택 사항인 비어 있지 않은 일반 텍스트 문자열이다. 없거나 유효하지 않으면 결과 영역을 만들지 않는다. HTML은 escape해서 표시한다.
 - 확인된 등수와 참가 표기는 `1st Place`, `Top 6 Finalist`, `Participant`로 기록한다. 확인된 기능경기대회 수상은 `Encouragement Award`, `Gold Medal`, `Silver Medal`로 표시한다. `title`에 행사명과 프로젝트를 함께 적으며 `summary`에 행사명·프로젝트·결과를 중복하지 않는다.
 - Home과 `/log/`에서 결과는 완전한 제목 옆에 표시한다. `Upcoming`, `Participant`, `Certification`은 일반 굵기로 두고, 회사 포지션과 확인된 수상·결선 결과는 중간 굵기로 표시한다. `Participant`의 흐린 색은 유지하고 배지·테두리·아이콘은 추가하지 않는다.

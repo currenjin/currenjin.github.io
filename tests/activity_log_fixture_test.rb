@@ -43,7 +43,10 @@ Dir.mktmpdir('activity-log-fixture-', cache) do |tmp|
   ['Certification', 'Software Engineer', '1st Place', 'CEO & Co-Founder', 'Tech Lead, Freelancer', 'Network Engineer'].each_with_index do |result, i|
     entries << good.merge('id'=>"emphasis-#{i}", 'result'=>result, 'summary'=>nil)
   end
-  public_count = 14 + invalid_results.size
+  entries << good.merge('id'=>'split-links', 'title'=>'Event & <title> - Project & <name>', 'summary'=>nil, 'result'=>nil,
+                        'event_url'=>'https://example.org/event', 'project_name'=>'Project & <name>',
+                        'project_url'=>'https://github.com/example/project')
+  public_count = 15 + invalid_results.size
   File.write(File.join(src, '_data/activity_log.yml'), entries.to_yaml)
   config = {'source'=>src, 'destination'=>File.join(tmp, 'site'), 'plugins'=>[], 'quiet'=>true,
             'disable_disk_cache'=>true, 'time'=>Time.new(2026,10,20,0,0,0,'+09:00'), 'timezone'=>'Asia/Seoul',
@@ -58,6 +61,11 @@ Dir.mktmpdir('activity-log-fixture-', cache) do |tmp|
   raise 'Wrong public search count' unless search.size == public_count && search.all? { |item| item['type'] == 'log' }
   raise 'Log IDs absent from search' unless search.map { |item| item['url'] }.sort == entries.select { |item| !item['id'].start_with?('secret-') }.map { |item| '/log/#' + item['id'] }.sort
   [home, log].each do |html|
+    split = html[/<article[^>]*id="split-links".*?<\/article>/m].to_s
+    raise 'Split link labels or destinations are incorrect' unless split.scan(/<a href="([^"]+)">([^<]+)<\/a>/) == [
+      ['https://example.org/event', 'Event &amp; &lt;title&gt;'],
+      ['https://github.com/example/project', 'Project &amp; &lt;name&gt;']
+    ] && !split.include?('class="entry-link"')
     raise 'Secret activity leaked' if html.include?('LOG_FIXTURE_SECRET')
     raise 'Public count mismatch' unless html.scan('data-kind="log"').size == public_count
     raise 'Result not escaped or not adjacent to title' unless html.include?('LOG_FIXTURE_PUBLIC &amp; &lt;title&gt; <span class="activity-result">&lt;result&gt; &amp; confirmed</span><small>')
