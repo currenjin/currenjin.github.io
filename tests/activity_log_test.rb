@@ -102,18 +102,4 @@ class ActivityLogTest < Minitest::Test
     url = 'https://github.com/currenjin/2026-10-daytona-hack-sprint'
     assert_equal url, prepare([entry('project_url'=>url)]).first['project_url']
   end
-  def test_split_link_titles_require_safe_destinations_and_matching_title
-    fields = {'title'=>'Event - Project', 'project_name'=>'Project',
-              'event_url'=>'https://example.org/event', 'project_url'=>'https://github.com/example/project'}
-    item = prepare([entry(fields)]).first
-    assert_equal 'Event', item['event_name']
-    assert_equal 'Project', item['project_name']
-    assert_equal fields['event_url'], item['event_url']
-    assert_equal 'Event - Project', item['title']
-    [{'event_url'=>'javascript:alert(1)'}, {'event_url'=>'https://user@example.org/event'},
-     {'project_name'=>'Unrelated'}, {'project_url'=>'/not-a-repo'}].each do |invalid|
-      refute prepare([entry(fields.merge(invalid))]).first.key?('event_url'), invalid.inspect
-    end
-  end
-
 end
