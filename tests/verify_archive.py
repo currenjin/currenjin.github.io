@@ -57,7 +57,10 @@ for i, entry in enumerate(manifest):
     assert entry['date'].replace('-', '.') in html
     assert 'Liquid Exception' not in html
     assert '{{' not in html and '{%' not in html
-    assert 'data-search-open' in html and 'Post 목록' in html
+    assert 'data-search-open' in html
+    assert re.search(r'<div class="eyebrow article-kicker">\s*<a href="/posts/">post</a>', html), url
+    assert 'class="post-chapter-nav"' not in html, url
+    assert re.search(r'<div class="post-comments">\s*<script src="https://utteranc\.es/client\.js"', html), url
     assert url in home and url in post_index
 for folder in ['tests','docs','.ouroboros','scripts','vendor','_post']:
     assert not (SITE / folder).exists(), folder
