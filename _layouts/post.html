@@ -13,7 +13,7 @@ layout: default
   {% include reading-series.html %}
   <div class="article-layout article-layout--single"><article class="prose{% if page.format == 'short' %} short-post-body{% endif %}">{{ content | article_toc: page.toc }}</article></div>
   {% include reading-chapter-nav.html %}
-  {% unless page.reading_series %}<p class="post-chapter-nav"><a href="{{ '/posts/' | relative_url }}">Post 목록</a></p>{% endunless %}
+  {% include comment.html %}
 </main>
 <script defer src="{{ '/js/toc-highlight.js?v=3' | relative_url }}"></script>
 {% endif %}

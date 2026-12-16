@@ -303,7 +303,9 @@ details[open] summary .entry-title::after { content:" −"; }
 .review-archive-note { display:-webkit-box; margin:15px 0 0; overflow:hidden; color:var(--soft); font-size:14px; line-height:1.6; -webkit-box-orient:vertical; -webkit-line-clamp:3; }
 .review-archive-empty { padding:50px 0; }
 .wiki-article .article-head { width:min(100%,720px); margin-right:auto; margin-left:auto; }
-.wiki-article .article-layout { width:min(100%,720px); margin-right:auto; margin-left:auto; }
+.post-article > .article-head { margin-bottom:48px; }
+.wiki-article .article-layout,.post-article > .post-comments { width:min(100%,720px); margin-right:auto; margin-left:auto; }
+.post-article > .post-comments { margin-top:40px; }
 .wiki-article .prose { color:var(--prose-ink); font-size:18px; line-height:1.68; letter-spacing:-.004em; word-break:keep-all; overflow-wrap:break-word; }
 .wiki-article .prose p { margin-bottom:22px; }
 .wiki-article .prose h2 { margin:88px 0 24px; padding-top:24px; border-top:1px solid var(--line-strong); color:var(--ink); font-size:30px; line-height:1.25; }
@@ -410,6 +412,7 @@ footer { padding:30px 26px; color:var(--muted); font:11px/1.5 var(--sans); }
   .article-page { padding-bottom:70px; }
   .article-head { margin:23px 0 78px; }
   .wiki-article .article-head { margin:23px auto 78px; }
+  .post-article > .article-head { margin-bottom:36px; }
   .wiki-article .prose { font-size:18px; line-height:1.68; }
   .wiki-article .prose h2 { margin-top:72px; padding-top:20px; font-size:28px; }
   .wiki-article .prose h3 { margin-top:44px; font-size:22px; }
