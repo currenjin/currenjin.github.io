@@ -8,8 +8,8 @@ updated: 2026-12-17 13:45:48 +0900
 public: true
 ---
 
-감사하게도 11월 참가한 NASA Space Apps Seoul에서 상을 받았다.
-Tech Innovator Recognition. 기술 혁신상. 상상하지도 못한 부문에서 받게 되어 얼떨떨했다.
+감사하게도 11월 참가한 **NASA Space Apps Seoul**에서 상을 받았다.
+**Tech Innovator Recognition**. 기술 혁신상. 상상하지도 못한 부문에서 받게 되어 얼떨떨했다.
 
 이번 글은 2부작으로 구성했다. 1부에서는 해커톤의 후기, 2부에서는 이후 계속 남아있는 여운에 대해 주로 다룰 것이다.
 
@@ -21,17 +21,17 @@ Tech Innovator Recognition. 기술 혁신상. 상상하지도 못한 부문에�
 나는 우주에 대한 동경이 있다.
 고개를 들어 시꺼먼 밤하늘을 바라볼 때면, 저 너머엔 분명 무수히 많은, 그리고 말도 안 되게 빛나는 별들이 있겠지 싶다.
 
-관측 가능한 우주는 반지름만 해도 465억 광년이다. 계속 팽창하고 있는 우주에서 우리의 존재란 얼마나 덧없는가? 그러면서도 그 아득한 우주에 만약 우리밖에 없다면, 서로를 좀 더 아껴야 하지 않을까 싶다.
+관측 가능한 우주는 반지름만 해도 **465억 광년**이다. 계속 팽창하고 있는 우주에서 우리의 존재란 얼마나 덧없는가? 그러면서도 그 아득한 우주에 만약 우리밖에 없다면, 서로를 좀 더 아껴야 하지 않을까 싶다.
 
-![지름 약 930억 광년인 관측 가능한 우주의 모의 그림](https://github.com/user-attachments/assets/ccf9d6b7-ec7f-458e-b29c-f81b556b6b4b){: style="width: 50%;"}
+![지름 약 930억 광년인 관측 가능한 우주의 모의 그림](https://github.com/user-attachments/assets/6f565df0-9cf7-4726-b092-884ee614089f){: style="width: 50%;"}
 
-출처: Andrew Z. Colvin, [Observable Universe with Measurements 01](https://commons.wikimedia.org/wiki/File:Observable_Universe_with_Measurements_01.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+출처: Andrew Z. Colvin, [Observable Universe with Measurements 01](https://commons.wikimedia.org/wiki/File:Observable_Universe_with_Measurements_01.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). 크기 조정 및 JPEG 변환.
 
 최근 나는 해커톤을 즐긴다. 짧은 시간 동안 몰입해 무언가를 만드는 게 좋다.
 
 요즘은 AI를 쓰며 컨텍스트 스위칭이 잦다 보니, 일할 때 한 가지에 깊이 몰입하는 즐거움을 느낀 지 오래다. 해커톤에 가면 그 즐거움을 다시 느낀다. 매번 새로 배우는 것도 있고.
 
-그러던 중 우주를 주제로 한 해커톤 모집 공고를 봤다. 놓칠 수 없었다.
+**그러던 중 우주를 주제로 한 해커톤 모집 공고를 봤다. 놓칠 수 없었다.**
 
 원래 혼자 참가하려 했지만, 팀을 구성해야 한다고 하여 급하게 팀을 찾기 시작했다.
 운이 좋게도 우주 분야를 아는 사람과 기획, 데이터 경험이 있는 팀에 합류하게 되었다. (어쩌다 보니 팀장이 되었지만..)
@@ -43,7 +43,7 @@ Tech Innovator Recognition. 기술 혁신상. 상상하지도 못한 부문에�
 해커톤을 시작하기 2주 전부터 어떤 챌린지를 할지 고민했다. 각자 주제를 발표한 뒤 투표했다.
 
 나는 개인적으로 관측 분야에 관심이 있어 Planet X and SPHEREx를 제안했다. 아쉽게도 내가 제안한 주제는 선택되지 않았다.
-우리가 고른 건 화성 탐사에 쓸 지도를 만드는 Interplanetary Survival Guide: Martian Map이었다.
+우리가 고른 건 화성 탐사에 쓸 지도를 만드는 **Interplanetary Survival Guide: Martian Map**이었다.
 
 나도 화성 지도에 한 표를 줬다. 화성의 네이버 지도라는 컨셉으로 접근을 해서 그런지 꽤 재밌을 것 같았다.
 
@@ -61,18 +61,18 @@ Tech Innovator Recognition. 기술 혁신상. 상상하지도 못한 부문에�
 
 #### 풀려는 문제
 
-화성 탐사 로봇 Perseverance Rover는 Jezero 분화구를 탐사하다가 Cheyava Falls라는 암석을 발견했다. 어디서 무엇을 봤는지 기록하고 시료도 채취했다. 그 시료에는 오래전 생명 활동의 흔적일 수 있는 특징이 있었다.
+화성 탐사 로봇 **Perseverance Rover**는 Jezero 분화구를 탐사하다가 **Cheyava Falls**라는 암석을 발견했다. 어디서 무엇을 봤는지 기록하고 시료도 채취했다. 그 시료에는 오래전 생명 활동의 흔적일 수 있는 특징이 있었다.
 
 우리는 언젠가 사람이 화성에 가서 로버가 남긴 기록을 바탕으로 그런 곳을 직접 다시 살펴본다고 가정했다. 지도를 펼쳐 목적지를 정했다고 바로 출발할 수는 없다. 가는 길이 너무 가파르진 않은지, 현장에서 암석을 살펴보고 시료를 채취한 뒤에도 기지로 돌아올 시간과 산소가 남는지 따져야 한다.
 
-로버가 먼저 보고 온 곳에 어떻게 갈지, 도착하면 무엇을 확인할지, 시료를 챙겨 어떻게 돌아올지까지 계획할 수 있는 지도를 만들고 싶었다. 그렇게 만든 지도가 Areographic이다.
+로버가 먼저 보고 온 곳에 어떻게 갈지, 도착하면 무엇을 확인할지, 시료를 챙겨 어떻게 돌아올지까지 계획할 수 있는 서비스를 만들고 싶었다. 그렇게 만든 서비스가 **Areographic**이다.
 
 
 #### 관제사와 탐사대원
 
 관제사는 여러 후보지를 비교하고, 오갈 경로와 현장에서 할 일을 정한다. 탐사대원은 계획대로 가고 있는지, 산소가 얼마나 남았는지, 중간에 문제가 생기진 않았는지 확인한다.
 
-그래서 화면을 두 개로 나눴다. 관제사는 지도에서 계획을 짜서 보내고, 탐사대원은 헬멧 화면에서 그 계획을 확인한 뒤 밖으로 나간다. 두 화면에 보여주는 정보는 달라도 임무 ID와 계획 버전은 같아야 했다.
+그래서 화면을 두 개로 나눴다. 관제사는 지도에서 계획을 짜서 보내고, 탐사대원은 HUD에서 그 계획을 확인한 뒤 밖으로 나간다. 두 화면에 보여주는 정보는 달라도 임무 ID와 계획 버전은 같아야 했다.
 
 ![Areographic에서 관제사와 탐사대원을 고르는 화면](https://github.com/user-attachments/assets/3aeb58ce-0b72-4212-a432-c49e9b6c02d1)
 
@@ -150,7 +150,7 @@ Jezero 분화구에 도착했다고 해서 아무 데나 가볼 수는 없다. �
 
 이게 무슨! 듣자마자 소리를 질렀다. 동료와 나는 이게 무슨 일이냐며 바로 단톡방에 소식을 보냈다. 팀원들도 믿기지 않는다는 반응이었다.
 
-![Areographic Tech Innovator Recognition 수상 사진](https://github.com/user-attachments/assets/2413f8e3-5afe-4332-ab47-6ae590c6ccde)
+![Areographic Tech Innovator Recognition 수상 사진](https://github.com/user-attachments/assets/2413f8e3-5afe-4332-ab47-6ae590c6ccde){: style="width: 66.67%;"}
 
 상장을 받고도 한동안 실감이 나지 않았다. 글로벌 진출을 못 한 건 아쉬웠지만, 그날은 동료와 상 받은 기쁨을 실컷 나눴다.
 
