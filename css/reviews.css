@@ -5,6 +5,8 @@
 .reviews-page .filter { min-width:44px; min-height:44px; }
 .reviews-page .review-type-controls .filter { min-height:44px; text-align:left; }
 .reviews-page .review-stage { width:min(100%,var(--measure)); height:880px; position:relative; }
+/* Reserve the stage until deferred scripts finish, even if reviews.js fails. */
+.reviews-page:where(html.review-gallery-pending *) .review-stage[hidden] { display:block!important; visibility:hidden; }
 .reviews-page .review-stage-inner { height:560px; position:sticky; top:calc(var(--review-head-height) + var(--review-filter-height)); overflow:hidden; }
 .reviews-page .review-scene { height:100%; display:grid; grid-template-columns:42% 58%; align-items:center; padding:8px 0 56px; }
 .reviews-page .review-scene-copy { position:relative; z-index:8; max-width:370px; min-width:0; }

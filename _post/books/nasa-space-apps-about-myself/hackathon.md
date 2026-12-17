@@ -23,7 +23,7 @@ public: true
 관측 가능한 우주는 반지름만 해도 **465억 광년**이다. 계속 팽창하고 있는 우주에서 우리의 존재란 얼마나 덧없는가? 그러면서도 그 아득한 우주에 만약 우리밖에 없다면, 서로를 좀 더 아껴야 하지 않을까 싶다.
 
 <figure style="margin: 0 0 1em;">
-  <img src="https://github.com/user-attachments/assets/6f565df0-9cf7-4726-b092-884ee614089f" alt="지름 약 930억 광년인 관측 가능한 우주의 모의 그림" style="width: 50%;">
+  <img src="https://github.com/user-attachments/assets/6f565df0-9cf7-4726-b092-884ee614089f" alt="지름 약 930억 광년인 관측 가능한 우주의 모의 그림" width="768" height="768" loading="eager" style="width: 50%;">
   <figcaption style="font-size: 0.75em; line-height: 1.5;">출처: Andrew Z. Colvin, <a href="https://commons.wikimedia.org/wiki/File:Observable_Universe_with_Measurements_01.png">Observable Universe with Measurements 01</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
 </figure>
 
@@ -74,7 +74,7 @@ public: true
 
 **그래서 화면을 두 개로 나눴다.** 관제사는 지도에서 계획을 짜서 보내고, 탐사대원은 HUD에서 그 계획을 확인한 뒤 밖으로 나간다. 두 화면에 보여주는 정보는 달라도 임무 ID와 계획 버전은 같아야 했다.
 
-![Areographic에서 관제사와 탐사대원을 고르는 화면](https://github.com/user-attachments/assets/3aeb58ce-0b72-4212-a432-c49e9b6c02d1)
+![Areographic에서 관제사와 탐사대원을 고르는 화면](https://github.com/user-attachments/assets/3aeb58ce-0b72-4212-a432-c49e9b6c02d1){: width="1600" height="1066" loading="lazy"}
 
 #### 데이터 활용
 
@@ -97,7 +97,7 @@ Jezero 분화구에 도착했다고 해서 아무 데나 가볼 수는 없다. �
 **84점은 생명의 흔적을 발견할 확률이 아니라, 우리가 정한 기준으로 먼저 살펴볼 만하다는 뜻이다.**
 관제사가 어느 기준을 더 중요하게 볼지 순서를 바꾸면 지도 전체의 점수도 다시 계산된다.
 
-![관측 자료에서 탐사 점수를 계산하는 과정](https://github.com/user-attachments/assets/8a594f9e-2a2a-44ab-b41d-7e106aa529da)
+![관측 자료에서 탐사 점수를 계산하는 과정](https://github.com/user-attachments/assets/8a594f9e-2a2a-44ab-b41d-7e106aa529da){: width="1024" height="455" loading="lazy"}
 
 
 ### 시연
@@ -106,23 +106,23 @@ Jezero 분화구에 도착했다고 해서 아무 데나 가볼 수는 없다. �
 
 먼저 관제사가 지도에서 Cheyava Falls까지 가는 길을 확인하고, 현장에서 할 일을 고른다.
 
-![관제사가 현장에서 할 일을 정하는 화면](https://github.com/user-attachments/assets/1baffaf3-b9ce-4551-a6b6-02003e162cc8)
+![관제사가 현장에서 할 일을 정하는 화면](https://github.com/user-attachments/assets/1baffaf3-b9ce-4551-a6b6-02003e162cc8){: width="1024" height="853" loading="lazy"}
 
 관제사가 계획을 보내면 대원은 헬멧 화면(HUD)에서 확인할 수 있다.
 관제사가 보낸 시점과 헬멧에 도착한 시점, 대원이 확인한 시점은 따로 기록했다. 시뮬레이션에서 통신이 끊기면 관제사가 보냈어도 대원은 아직 계획을 못 받았을 수 있으니까.
 
-![같은 계획이 뜬 헬멧 화면](https://github.com/user-attachments/assets/e84a2197-2b4f-402f-b7a0-dcd815295abe)
+![같은 계획이 뜬 헬멧 화면](https://github.com/user-attachments/assets/e84a2197-2b4f-402f-b7a0-dcd815295abe){: width="1024" height="609" loading="lazy"}
 
 암석 앞에 도착하면 헬멧에 로버가 찍은 사진의 윤곽선이 뜬다.
 딥러닝에서 이미지의 윤곽선을 추출하는 과정을 떠올렸다. 로버가 찍은 사진에서 윤곽선만 따서 헬멧에 띄우면, 대원이 눈앞의 지형과 직접 맞춰볼 수 있지 않을까 싶었다.
 
 그다음에는 근접 사진을 보면서 암석의 층이나 알갱이, 반점 등을 비교한다. 항목마다 **‘일치’, ‘불일치’, ‘판단 불가’**를 고를 수 있다.
 
-![헬멧에서 참고 사진과 암석을 비교하는 장면](https://github.com/user-attachments/assets/05014724-1698-46bf-a37c-ddefd1b95f2f)
+![헬멧에서 참고 사진과 암석을 비교하는 장면](https://github.com/user-attachments/assets/05014724-1698-46bf-a37c-ddefd1b95f2f){: width="500" height="604" loading="lazy"}
 
 시료 채취까지 마치고 종료 보고를 보내면, 관제 화면에 대원의 답과 시료 채취 기록이 전송된다.
 
-![현장 기록이 돌아온 관제 화면](https://github.com/user-attachments/assets/19a6ca5a-4a18-45e4-b9b9-7733302ada9a)
+![현장 기록이 돌아온 관제 화면](https://github.com/user-attachments/assets/19a6ca5a-4a18-45e4-b9b9-7733302ada9a){: width="1024" height="853" loading="lazy"}
 
 ### 제출
 
@@ -142,7 +142,7 @@ Jezero 분화구에 도착했다고 해서 아무 데나 가볼 수는 없다. �
 
 다른 팀이 만든 것도 둘러봤다. 잘 만든 팀이 생각보다 많았다. 하나씩 보다 보니, **우리가 과연 상을 받을 수 있을까** 싶었다.
 
-![NASA Space Apps Seoul 완주식 단체 사진](https://github.com/user-attachments/assets/c46aff39-32ef-445f-b880-d03217114d53)
+![NASA Space Apps Seoul 완주식 단체 사진](https://github.com/user-attachments/assets/c46aff39-32ef-445f-b880-d03217114d53){: width="2294" height="1720" loading="lazy"}
 
 ### 수상
 
@@ -150,7 +150,7 @@ Jezero 분화구에 도착했다고 해서 아무 데나 가볼 수는 없다. �
 
 **이게 무슨! 듣자마자 소리를 질렀다.** 동료와 나는 이게 무슨 일이냐며 바로 단톡방에 소식을 보냈다. 팀원들도 믿기지 않는다는 반응이었다.
 
-![Areographic Tech Innovator Recognition 수상 사진](https://github.com/user-attachments/assets/2413f8e3-5afe-4332-ab47-6ae590c6ccde){: style="width: 66.67%;"}
+![Areographic Tech Innovator Recognition 수상 사진](https://github.com/user-attachments/assets/2413f8e3-5afe-4332-ab47-6ae590c6ccde){: width="720" height="1280" loading="lazy" style="width: 66.67%;"}
 
 상장을 받고도 한동안 실감이 나지 않았다. 글로벌 진출을 못 한 건 아쉬웠지만, 그날은 동료와 상 받은 기쁨을 실컷 나눴다.
 

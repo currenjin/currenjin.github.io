@@ -69,6 +69,16 @@ Home의 all에서는 목차가 접히고 post 필터에서는 펼쳐진다. 목�
 
 독립 글 `_post/<slug>.md`의 주소는 `/posts/<slug>/`, 장 `_post/books/<book-id>/<chapter-id>.md`는 `/posts/chapters/<book-id>/<chapter-id>/`, 책 목차는 `/posts/#<book-id>`다. 공개한 뒤에는 파일명과 책·장 id를 바꾸지 않는다. 예정 장에 본문을 공개할 때는 해당 Markdown을 작성하고 날짜·`public: true`를 확인한 뒤, 책 메타데이터의 같은 id 항목을 `state: published`로 바꾼다. 예정 항목의 `title`은 삭제해도 되며 공개 장 제목은 Markdown의 `title`을 사용한다.
 
+## 본문 이미지
+
+Post, Wiki, Review의 본문 이미지는 GitHub Issue에 첨부한 URL을 쓴다. 첫 화면과 그 근처의 이미지는 `loading="eager"`로 두고, 스크롤해야 보이는 아래쪽 이미지에는 다음처럼 `loading="lazy"`를 붙인다. 브라우저가 다운로드 전에 자리를 확보하도록 `width`와 `height`에는 원본의 픽셀 크기를 쓴다.
+
+```markdown
+![NASA Space Apps Seoul 완주식 단체 사진](https://github.com/user-attachments/assets/c46aff39-32ef-445f-b880-d03217114d53){: width="2294" height="1720" loading="lazy"}
+```
+
+출처 및 라이선스 표기가 필요하면 `<figure>` 안의 `<img>`에 같은 속성을 쓰고 `<figcaption>`에 표시한다. 빌드한 HTML에서 속성을 확인한 뒤, 캐시를 끈 브라우저에서 첫 요청과 스크롤 후 표시, 원본 열기를 확인한다. Review 표지(`cover_url`)에는 이 예시를 적용하지 않는다.
+
 ## 빌드·배포 주의
 
 출판 경계는 `_plugins/archive.rb`가 빌드 전에 강제한다. **`--safe` 빌드나 기본 GitHub Pages 제한 플러그인 빌드를 사용하면 안 된다.** `.github/workflows/pages.yml`이 일반 Jekyll 빌드와 원문·출판 검증 후 생성 결과를 GitHub Pages에 배포한다. 비공개 전환·삭제 시 기존 파일이 남지 않도록 매번 깨끗한 destination에 빌드하고 생성 결과 전체를 교체한다. `--future`/`--unpublished` 옵션을 줘도 본 플러그인의 출판 경계는 유지된다.
