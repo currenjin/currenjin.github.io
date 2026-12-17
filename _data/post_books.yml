@@ -1,6 +1,6 @@
 # Authored books only. Examples live in excluded docs/tests, never here.
 - id: nasa-space-apps-about-myself
-  title: "NASA Space Apps & About Myself"
+  title: "우주를 좋아한다는 것 (NASA Space Apps Hacakthon)"
   intro: ""
   public: true
   state: planned
