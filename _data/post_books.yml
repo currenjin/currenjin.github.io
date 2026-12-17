@@ -5,11 +5,10 @@
   public: true
   state: planned
   date: 2026-12-17 13:07:06 +0900
-  updated: 2026-12-17 13:07:06 +0900
+  updated: 2026-12-17 13:45:48 +0900
   chapters:
     - id: hackathon
-      title: "해커톤에 대하여"
-      state: planned
+      state: published
     - id: myself
       title: "나에 대하여"
       state: planned
