@@ -22,7 +22,7 @@ public: true
 
 <figure style="margin: 0 0 1em;">
   <img src="https://github.com/user-attachments/assets/6f565df0-9cf7-4726-b092-884ee614089f" alt="지름 약 930억 광년인 관측 가능한 우주의 모의 그림" style="width: 50%;">
-  <figcaption style="font-size: 0.75em; line-height: 1.5;">출처: Andrew Z. Colvin, <a href="https://commons.wikimedia.org/wiki/File:Observable_Universe_with_Measurements_01.png">Observable Universe with Measurements 01</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. 크기 조정 및 JPEG 변환.</figcaption>
+  <figcaption style="font-size: 0.75em; line-height: 1.5;">출처: Andrew Z. Colvin, <a href="https://commons.wikimedia.org/wiki/File:Observable_Universe_with_Measurements_01.png">Observable Universe with Measurements 01</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
 </figure>
 
 최근 나는 해커톤을 즐긴다. 짧은 시간 동안 몰입해 무언가를 만드는 게 좋다.
