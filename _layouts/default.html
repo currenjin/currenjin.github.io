@@ -3,7 +3,11 @@
 {% include head.html %}
 <body>
   {% include site-header.html %}
-  {{ content }}
+  {% if page.layout == 'home' or page.layout == 'wikiindex' or page.layout == 'reviews' or page.url == '/posts/' or page.url == '/log/' %}
+    {{ content | reading_links: page.url, site.url }}
+  {% else %}
+    {{ content }}
+  {% endif %}
   {% include global-ui.html %}
 </body>
 </html>

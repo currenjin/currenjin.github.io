@@ -45,10 +45,12 @@ with tempfile.TemporaryDirectory(prefix='archive-lifecycle-') as tmp:
         assert all(title not in x['url'] for x in index)
     first = (site / 'posts/chapters/lifecycle/first/index.html').read_text()
     last = (site / 'posts/chapters/lifecycle/last/index.html').read_text()
-    assert '<nav class="reading-series post-reading-toc" aria-label="책 전체 목록">' in first and '집필 예정' in first
+    assert first.count('class="reading-series post-reading-toc"') == 2 and first.count('집필 예정') == 2
+    assert first.index('id="reading-series-top"') < first.index('Fixture body first') < first.index('id="reading-series-bottom"') < first.index('class="post-comments"')
+    assert '>목록</a>' not in first
     assert '<details>' in first and '<details open' not in first
     assert 'href="/posts/chapters/lifecycle/first/" aria-current="page"' in first
-    assert '다음 장 · last' in first and '이전 장 · first' in last
+    assert '다음 장 last' in first and '이전 장 first' in last
     assert 'book-toc-lifecycle' in (site / 'index.html').read_text()
     posts = (site / 'posts/index.html').read_text()
     assert 'Lifecycle fixture' in posts
@@ -68,11 +70,11 @@ with tempfile.TemporaryDirectory(prefix='archive-lifecycle-') as tmp:
     home_body = re.search(body_pattern, home_row, re.S)
     post_body = re.search(body_pattern, post_row, re.S)
     assert home_body and post_body and home_body[1] == post_body[1], 'Home must show the same full rendered body as Post'
-    assert re.search(r'<a class="date" href="/posts/short-lifecycle-public/"><time datetime="2026-01-03">[^<]+</time></a>', home_row)
+    assert re.search(r'<a class="date" href="/posts/short-lifecycle-public/" target="_blank" rel="noopener noreferrer"><time datetime="2026-01-03">[^<]+</time></a>', home_row)
     assert home_row.index('</a>') < home_body.start() and 'data-kind="post"' in home_row
     assert 'short-lifecycle-private' not in home
-    assert '<a href="/posts/">Fixture link</a>...' in posts
-    assert '<a href="/posts/">Fixture link</a>...' in short_detail
+    for html in (home_row, post_row, short_detail):
+        assert '<a href="/posts/" target="_blank" rel="noopener noreferrer">Fixture link</a>...' in html
     assert posts.index('short-lifecycle-public') < posts.index('Lifecycle fixture')
     assert 'long-lifecycle-public' in posts and 'Body of long-lifecycle-public.' not in posts
     assert 'short-lifecycle-private' not in posts

@@ -255,9 +255,9 @@
 
   function showNodeTooltip(node) {
     const meta = [
-      node._tags.length ? `# ${node._tags.join(" · ")}` : "",
+      node._tags.length ? `# ${node._tags.join(" ")}` : "",
       node.author || node.updated || "",
-    ].filter(Boolean).join(" · ");
+    ].filter(Boolean).join(" ");
     appendTooltip(node.type, node.type, node.title, meta);
   }
 
@@ -269,7 +269,7 @@
       `공유 태그 ${link.shared.length}개`,
       "",
       `${source?.title || ""} ↔ ${target?.title || ""}`,
-      `# ${link.shared.join(" · ")}`
+      `# ${link.shared.join(" ")}`
     );
   }
 
@@ -279,8 +279,8 @@
     neighborSet = neighborsOf(node);
     document.getElementById("ni-type").textContent = node.type;
     document.getElementById("ni-title").textContent = node.title;
-    document.getElementById("ni-tags").textContent = node._tags.length ? `# ${node._tags.join(" · ")}` : "";
-    document.getElementById("ni-meta").textContent = [node.author, node.genre, node.updated].filter(Boolean).join(" · ");
+    document.getElementById("ni-tags").textContent = node._tags.length ? `# ${node._tags.join(" ")}` : "";
+    document.getElementById("ni-meta").textContent = [node.author, node.genre, node.updated].filter(Boolean).join(" ");
     document.getElementById("ni-link").href = node.url;
     renderConnections(node);
     info.hidden = false;
@@ -311,7 +311,7 @@
       button.type = "button";
       button.textContent = other.title;
       const meta = document.createElement("small");
-      meta.textContent = ` ${other.type} · 공유 태그 ${weight}`;
+      meta.textContent = ` ${other.type} 공유 태그 ${weight}`;
       button.append(meta);
       button.addEventListener("click", () => selectNode(other));
       item.append(button);
@@ -363,8 +363,8 @@
     const counts = { "wiki-wiki": 0, "wiki-review": 0, "review-review": 0 };
     links.forEach(link => { counts[link.kind] += 1; });
     const stats = document.getElementById("stats");
-    stats.textContent = `${nodes.length} nodes · ${links.length} links`;
-    stats.title = `wiki↔wiki ${counts["wiki-wiki"]} · wiki↔review ${counts["wiki-review"]} · review↔review ${counts["review-review"]}`;
+    stats.textContent = `${nodes.length} nodes ${links.length} links`;
+    stats.title = `wiki↔wiki ${counts["wiki-wiki"]} wiki↔review ${counts["wiki-review"]} review↔review ${counts["review-review"]}`;
   }
 
   function rebuildGraph() {
@@ -418,14 +418,14 @@
       meta.textContent = [
         node._tags.length ? `#${node._tags.join(" #")}` : "",
         `연결 ${degree[node.id] || 0}`,
-      ].filter(Boolean).join(" · ");
+      ].filter(Boolean).join(" ");
       copy.append(title, meta);
       button.append(kind, copy);
       button.addEventListener("click", () => selectNode(node, button));
       item.append(button);
       return item;
     }));
-    const scope = activeTag ? ` · #${activeTag} 필터` : "";
+    const scope = activeTag ? ` #${activeTag} 필터` : "";
     indexCount.textContent = `${matches.length} / ${nodes.length}${scope}`;
     if (!matches.length) {
       const empty = document.createElement("li");

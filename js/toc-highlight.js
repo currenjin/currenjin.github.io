@@ -67,7 +67,7 @@
     /**
      * toc 엘리먼트 맵 캐시.
      */
-    const tocMap = {};
+    const tocMap = Object.create(null);
     tocRoot.querySelectorAll('a')
         .forEach(n => {
             const idStr = n.id.replace(/^markdown-toc-/, '')
@@ -77,7 +77,8 @@
     /**
      * 본문의 헤딩 엘리먼트 배열 캐시.
      */
-    const headings = postContent.querySelectorAll("h1, h2, h3, h4, h5, h6");
+    const headings = Array.from(postContent.querySelectorAll("h1, h2, h3, h4, h5, h6"))
+        .filter(heading => heading.id && tocMap[heading.id]);
     if (!headings || headings.length === 0) {
         return;
     }
@@ -107,15 +108,10 @@
      */
     const findCurrentHeading = (headings) => {
         let currentHeading = headings[0];
-        for (let i = 0; i < headings.length; i++) {
-            const y = headings[i].getBoundingClientRect().top - 35;
-
-            if (y > 0) {
-                break;
-            }
-            if (y <= 0 && y > currentHeading.getBoundingClientRect().top) {
-                currentHeading = headings[i];
-            }
+        const center = window.innerHeight / 2;
+        for (const heading of headings) {
+            if (heading.getBoundingClientRect().top > center) break;
+            currentHeading = heading;
         }
         return currentHeading;
     }
@@ -138,6 +134,9 @@
         const link = event.target.closest('a');
         if (link && tocRoot.contains(link)) revealTocLink(link);
     });
-    window.addEventListener('resize', () => revealTocLink(activeTocLink));
+    window.addEventListener('resize', () => {
+        updateActiveHeading();
+        revealTocLink(activeTocLink);
+    });
     updateActiveHeading();
 })();

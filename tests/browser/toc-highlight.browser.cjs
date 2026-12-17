@@ -34,20 +34,31 @@ function visible(m) {
       const articleKind = articlePath.startsWith('/wiki/') ? 'wiki' : 'post';
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (articleKind === 'post') {
-        const summary = page.locator('.reading-series summary');
-        assert.equal(await page.locator('.reading-series details').evaluate(d => d.open), false);
+        const series = page.locator('.reading-series');
+        assert.equal(await series.count(), 2);
+        assert.equal(await page.locator('.article-layout + .reading-series ~ .post-comments').count(), 1);
+        assert.equal(await page.locator('.reading-chapter-nav a:not([rel]), .reading-series a[target]').count(), 0);
+        assert.deepEqual(await series.evaluateAll(ns => ns.map(n => n.id)), ['reading-series-top', 'reading-series-bottom']);
+        assert.equal(await series.first().innerHTML(), await series.last().innerHTML());
+        const header = await page.locator('.site-head').boundingBox();
+        const mark = await page.locator('.wordmark').boundingBox();
+        assert(Math.abs(mark.y + mark.height / 2 - header.y - header.height / 2) < 1);
         assert(await page.evaluate(() => {
           const series = document.querySelector('.reading-series').getBoundingClientRect();
           const article = document.querySelector('.article-layout').getBoundingClientRect();
           return Math.abs(series.left - article.left) < 1 && Math.abs(series.right - article.right) < 1;
         }), 'Series must align with reading column, not run behind the desktop TOC');
-        assert(await summary.innerText().then(t => t.includes('바칼로레아') && t.includes('현재 장')));
-        await summary.focus(); await page.keyboard.press('Enter');
-        assert.equal(await page.locator('.reading-series details').evaluate(d => d.open), true);
-        assert.equal(await page.locator('.reading-series-chapters a').count(), 9);
-        assert.equal(await page.locator('.reading-series [aria-current="page"]').count(), 1);
-        await page.keyboard.press('Space');
-        assert.equal(await page.locator('.reading-series details').evaluate(d => d.open), false);
+        for (const nav of [series.last(), series.first()]) {
+          const summary = nav.locator('summary');
+          assert.equal(await nav.locator('details').evaluate(d => d.open), false);
+          assert(await summary.innerText().then(t => t.includes('바칼로레아') && t.includes('현재 장') && !t.includes(' · ')));
+          await summary.focus(); await page.keyboard.press('Enter');
+          assert.equal(await nav.locator('details').evaluate(d => d.open), true);
+          assert.equal(await nav.locator('.reading-series-chapters a').count(), 9);
+          assert.equal(await nav.locator('[aria-current="page"]').getAttribute('href'), articlePath);
+          await page.keyboard.press('Space');
+          assert.equal(await nav.locator('details').evaluate(d => d.open), false);
+        }
         assert.equal(await page.locator('.reading-chapter-nav a[rel="prev"],.reading-chapter-nav a[rel="next"]').count(), 2);
         if (evidence) await page.screenshot({ path: path.join(evidence, `series-${width}-${theme}.png`) });
       } else {
@@ -68,13 +79,13 @@ function visible(m) {
       // Only target headings that can reach the activation threshold: short
       // question-only chapters may hit the page's maximum scroll first.
       const reachable = await page.evaluate(links => links.map((link, index) => ({
-        index, y: scrollY + document.getElementById(decodeURIComponent(link.href.slice(1))).getBoundingClientRect().top - 30
-      })).filter(h => h.y <= document.documentElement.scrollHeight - innerHeight).map(h => h.index), links);
+        index, y: scrollY + document.getElementById(decodeURIComponent(link.href.slice(1))).getBoundingClientRect().top - innerHeight / 2 + 1
+      })).filter(h => h.y >= 0 && h.y <= document.documentElement.scrollHeight - innerHeight).map(h => h.index), links);
       assert(reachable.length > 3, 'Need reachable body headings');
       for (const index of [reachable[Math.floor(reachable.length / 2)], reachable[Math.floor(reachable.length * 0.8)], reachable[2]]) {
         const intended = await page.evaluate(href => {
           const h = document.getElementById(decodeURIComponent(href.slice(1)));
-          const y = scrollY + h.getBoundingClientRect().top - 30;
+          const y = scrollY + h.getBoundingClientRect().top - innerHeight / 2 + 1;
           window.scrollTo(0, y); return scrollY;
         }, links[index].href);
         await page.waitForFunction(id => document.querySelector('#markdown-toc .active-toc')?.id === id, links[index].id, { timeout: 3000 });

@@ -85,7 +85,7 @@
   .graph-skip:focus { left: 18px; top: 10px; z-index: 30; padding: 8px; background: var(--g-paper); }
   .graph-site-head {
     position: sticky; top: 0; z-index: 50; background: var(--g-paper);
-    display: flex; align-items: flex-start; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between;
     padding: 22px 26px;
   }
   .graph-site-head::after { content: ""; position: absolute; inset: auto 0 0; border-bottom: 1px solid var(--g-line); pointer-events: none; }
@@ -353,7 +353,7 @@
         <h2 id="ni-title" tabindex="-1"></h2>
         <div id="ni-tags"></div>
         <div id="ni-meta"></div>
-        <a id="ni-link" href="#">기록 열기 →</a>
+        <a id="ni-link" href="#" target="_blank" rel="noopener noreferrer">기록 열기 →</a>
         <div id="ni-links" hidden>
           <p id="ni-links-label"></p>
           <ul id="ni-links-list" aria-labelledby="ni-links-label"></ul>
@@ -365,7 +365,7 @@
         <button class="graph-chip" type="button" data-zoom="out" aria-label="축소">−</button>
         <button class="graph-chip" type="button" data-zoom="fit" aria-label="전체 보기">fit</button>
       </div>
-      <p id="graph-hint">scroll to zoom · drag to move · select a node</p>
+      <p id="graph-hint">scroll to zoom&emsp;drag to move&emsp;select a node</p>
     </section>
 
     <details id="graph-index" class="graph-index" hidden>
@@ -384,6 +384,6 @@
   <script src="https://unpkg.com/force-graph@1.43.5/dist/force-graph.min.js"></script>
   <script src="{{ '/js/theme.js?v=20261027-warm-a-1' | prepend: site.baseurl }}"></script>
   <script src="{{ '/js/graph-force.js' | prepend: site.baseurl }}"></script>
-  <script src="{{ '/js/graph.js' | prepend: site.baseurl }}"></script>
+  <script src="{{ '/js/graph.js?v=2' | prepend: site.baseurl }}"></script>
 </body>
 </html>

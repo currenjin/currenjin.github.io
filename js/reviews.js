@@ -146,6 +146,8 @@
       if (record.note) copy.append(make('p', 'review-scene-note', record.note));
       const link = make('a', 'review-scene-read', writing ? '감상 읽기 ↗' : '기록 보기 ↗');
       link.href = record.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
       copy.append(link);
       // Do not render the same work twice in a one/two-item selection.
       const offsets = state.featured.length > 2 ? [-1, 1, 0] : state.featured.length === 2 ? [1, 0] : [0];

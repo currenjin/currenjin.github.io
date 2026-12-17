@@ -9,7 +9,7 @@ function fixture({ mobile = false, sticky = true, overflow = true, initial = 0 }
   const toggle = { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; }, addEventListener(k, fn) { this[k] = fn; } };
   let current = initial;
   const links = [0, 1, 2].map(i => ({
-    id: `markdown-toc-h${i}`, classList: { add() {}, remove() {} },
+    id: `markdown-toc-h${i}`, classList: { add() { this.active = true; }, remove() { this.active = false; } },
     getBoundingClientRect() { const top = 140 + i * 200 - toc.scrollTop; return { top, bottom: top + 40 }; },
     closest() { return this; }
   }));
@@ -21,12 +21,27 @@ function fixture({ mobile = false, sticky = true, overflow = true, initial = 0 }
   };
   const headings = links.map((_, i) => ({ id: `h${i}`, getBoundingClientRect: () => ({ top: (i - current) * 100 + 30 }) }));
   const query = { matches: mobile, addEventListener() {} };
+  const viewport = { innerHeight: 200 };
   vm.runInNewContext(source, {
     document: { querySelector: s => s === '#markdown-toc' ? toc : { querySelectorAll: () => headings }, querySelectorAll: () => links, createElement: () => toggle, addEventListener: (k, fn) => { events[k] = fn; } },
-    window: { matchMedia: () => query, addEventListener: (k, fn) => { windowEvents[k] = fn; }, getComputedStyle: () => ({ position: sticky ? 'sticky' : 'static', height: '18px', lineHeight: '18px', paddingTop: '4px', paddingBottom: '12px' }) }
+    window: Object.assign(viewport, { matchMedia: () => query, addEventListener: (k, fn) => { windowEvents[k] = fn; }, getComputedStyle: () => ({ position: sticky ? 'sticky' : 'static', height: '18px', lineHeight: '18px', paddingTop: '4px', paddingBottom: '12px' }) })
   });
-  return { toc, links, toggle, scroll(i) { current = i; events.scroll(); }, focus(i) { tocEvents.focusin?.({ target: links[i] }); }, resize() { windowEvents.resize?.(); } };
+  return { toc, links, toggle, viewport, scroll(i) { current = i; events.scroll(); }, focus(i) { tocEvents.focusin?.({ target: links[i] }); }, resize() { windowEvents.resize?.(); } };
 }
+
+test('last heading at or above center, including resize and both ends', () => {
+  const f = fixture();
+  const active = () => f.links.filter(l => l.classList.active).map(l => l.id);
+  f.scroll(-5); assert.deepEqual(active(), ['markdown-toc-h0']);
+  f.scroll(0.29); assert.deepEqual(active(), ['markdown-toc-h0']);
+  f.scroll(0.30); assert.deepEqual(active(), ['markdown-toc-h1']);
+  f.viewport.innerHeight = 400; f.resize(); assert.deepEqual(active(), ['markdown-toc-h2']);
+  f.scroll(5); assert.deepEqual(active(), ['markdown-toc-h2']);
+});
+
+test('articles without an outline need no controls or listeners', () => {
+  vm.runInNewContext(source, { document: { querySelector: () => null } });
+});
 
 test('active entry below viewport reveals inside TOC only', () => {
   const f = fixture(); f.scroll(2); assert.equal(f.toc.scrollTop, 179);

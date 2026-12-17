@@ -6,7 +6,7 @@
   {% include theme-boot.html %}
   {% include seo-meta.html %}
 {% if page.refresh_url %}  <meta http-equiv="refresh" content="0; url={{ page.refresh_url | prepend: site.baseurl }}">
-{% endif %}  <link rel="stylesheet" href="{{ '/css/main.css?v=20261126-short-post-2' | prepend: site.baseurl }}">
+{% endif %}  <link rel="stylesheet" href="{{ '/css/main.css?v=reading-4' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/css/disclosure.css?v=20261006-2' | prepend: site.baseurl }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | prepend: site.baseurl }}">
   <link rel="icon" type="image/x-icon" href="{{ '/resource/icon/favicon.ico?v=20261028' | prepend: site.baseurl }}">
@@ -20,10 +20,11 @@
 {% endif %}  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/resource/icon/apple-icon-180x180.png?v=20261028' | prepend: site.baseurl }}">
   <script defer src="{{ '/js/theme.js?v=20261027-warm-a-1' | prepend: site.baseurl }}"></script>
   <script defer src="{{ '/js/focus-trap.js?v=20260926-1' | prepend: site.baseurl }}"></script>
-{% if page.layout == 'reviews' %}  <script defer src="{{ '/js/ledger.js?v=20261027-reviews-v2-1' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/js/ledger.js?v=reading-4' | prepend: site.baseurl }}"></script>
+{% if page.layout == 'reviews' %}
   <link rel="stylesheet" href="{{ '/css/reviews.css?v=review-controls-3' | prepend: site.baseurl }}">
-  <script defer src="{{ '/js/reviews.js?v=review-controls-2' | prepend: site.baseurl }}"></script>
-{% else %}  <script defer src="{{ '/js/ledger.js?v=20261020-log-2' | prepend: site.baseurl }}"></script>{% endif %}
+  <script defer src="{{ '/js/reviews.js?v=review-controls-3' | prepend: site.baseurl }}"></script>
+{% endif %}
   <script defer src="{{ '/js/code-copy.js' | prepend: site.baseurl }}"></script>
   <script defer src="{{ '/js/heading-anchor.js' | prepend: site.baseurl }}"></script>
   <script defer src="{{ '/js/lazy-images.js' | prepend: site.baseurl }}"></script>

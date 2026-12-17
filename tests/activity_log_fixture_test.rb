@@ -17,6 +17,7 @@ Dir.mktmpdir('activity-log-fixture-', cache) do |tmp|
   %w[index.html log.html search-index.json graph-data.json].each { |name| FileUtils.cp(File.join(root, name), src) }
   FileUtils.mkdir_p(File.join(src, '_plugins'))
   FileUtils.cp(File.join(root, '_plugins/activity_log.rb'), File.join(src, '_plugins'))
+  FileUtils.cp(File.join(root, '_plugins/reading_links.rb'), File.join(src, '_plugins'))
   FileUtils.mkdir_p(File.join(src, '_data'))
   FileUtils.mkdir_p(File.join(src, '_wiki'))
   File.write(File.join(src, '_wiki/index.md'), "---\ntitle: wiki\npublic: true\n---\n")
@@ -81,8 +82,8 @@ Dir.mktmpdir('activity-log-fixture-', cache) do |tmp|
     raise 'Title not escaped' unless html.include?('LOG_FIXTURE_PUBLIC &amp; &lt;title&gt;')
     raise 'Summary not escaped' unless html.include?('Confirmed &lt;text&gt; &amp; result.')
     raise 'Projectless entry is not plain text' unless html.match?(%r{id="fixture-good"[^>]*>\s*<time.*?<span class="entry-title">LOG_FIXTURE_PUBLIC}m)
-    raise 'Optional project link missing' unless html.include?('<a class="entry-link" href="https://github.com/currenjin">')
-    raise 'Linked row does not include summary' unless html.match?(%r{<a class="entry-link" href="https://github.com/currenjin">.*?<time.*?<small>.*?</small></span>\s*</a>}m)
+    raise 'Optional project link missing' unless html.include?('<a class="entry-link" href="https://github.com/currenjin" target="_blank" rel="noopener noreferrer">')
+    raise 'Linked row does not include summary' unless html.match?(%r{<a class="entry-link" href="https://github.com/currenjin"[^>]*>.*?<time.*?<small>.*?</small></span>\s*</a>}m)
   end
   raise 'Missing summary is not empty search text' unless search.find { |item| item['url']=='/log/#without-result' }['summary']==''
   raise 'Search date precision changed' unless search.find { |item| item['url']=='/log/#year-only' }['updated']=='2018' && search.find { |item| item['url']=='/log/#month-only' }['updated']=='2018-07'

@@ -132,7 +132,10 @@ Reference with bracket: [[fixture-last]][ref[part].
     assert 'rel="prev"' not in first and 'rel="next"' not in last
     assert 'id="stable-original"' in first and 'Question untouched.' in first
     assert first.count('id="markdown-toc"') == 1
-    assert 'Related: <a href="/wiki/fixture-last/">fixture-last</a>' in first, 'Wiki backlink missing in initial HTML'
+    assert 'Related: <a href="/wiki/fixture-last/" target="_blank" rel="noopener noreferrer">fixture-last</a>' in first, 'Wiki backlink missing in initial HTML'
+    assert 'href="#fixture-lastoverview" target=' not in first
+    # Compare the original Markdown rendering independently of link policy.
+    first = first.replace(' target="_blank" rel="noopener noreferrer"', '')
     assert '<a href="/wiki/nested/topic/">한국어 &amp; &lt;도움말&gt;</a>' in first
     assert 'Keep: [[fixture-last]], <code class="language-plaintext highlighter-rouge">[[fixture-last]]</code>, [[fixture-secret]], [[missing]].' in first
     assert '<a href="/wiki/fixture-last/">literal [[fixture-last]]</a>' in first
