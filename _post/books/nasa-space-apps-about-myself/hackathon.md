@@ -148,9 +148,9 @@ Jezero 분화구에 도착했다고 해서 아무 데나 가볼 수는 없다. �
 
 ![Areographic Tech Innovator Recognition 수상 사진](https://github.com/user-attachments/assets/2413f8e3-5afe-4332-ab47-6ae590c6ccde)
 
-상장을 받고도 한동안 실감이 나지 않았다. 글로벌 진출을 못 한 건 아쉬웠지만, 그날은 민수 님과 상 받은 기쁨을 실컷 나눴다.
+상장을 받고도 한동안 실감이 나지 않았다. 글로벌 진출을 못 한 건 아쉬웠지만, 그날은 동료와 상 받은 기쁨을 실컷 나눴다.
 
-처음엔 혼자 나가려고 했는데, 결국 팀으로 상을 받았다. 이틀 동안 같이 고민하고 끝까지 만들어준 팀원들에게 고맙다.
+처음엔 혼자 나가려고 했는데, 결국 팀으로 상을 받았다. 이틀 동안 같이 고민하고 끝까지 만들어준 동료들에게 고맙다.
 
 ### 인상 깊었던 프로젝트
 - HEIMDALLR - [HEIMDALLR – Sky Explorer Community for SPHEREx](https://nasaspaceappskr.org/2026/ko/hall-of-fame/#:~:text=Sky%20Explorer%20Community%20for%20SPHEREx)
