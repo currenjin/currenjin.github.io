@@ -152,7 +152,10 @@ Jezero 분화구에 도착했다고 해서 아무 데나 가볼 수는 없다. �
 
 처음엔 혼자 나가려고 했는데, 결국 팀으로 상을 받았다. 이틀 동안 같이 고민하고 끝까지 만들어준 동료들에게 고맙다.
 
-### 인상 깊었던 프로젝트
+### 영감
+
+나에게 영감을 준 프로젝트다.
+
 - HEIMDALLR - [HEIMDALLR – Sky Explorer Community for SPHEREx](https://nasaspaceappskr.org/2026/ko/hall-of-fame/#:~:text=Sky%20Explorer%20Community%20for%20SPHEREx)
 - 🐱 - [Blue Vinyl](https://nasaspaceappskr.org/2026/ko/hall-of-fame/#:~:text=Blue%20Vinyl)
 - JM & Students - [The Way to the Moon](https://jmstudents.netlify.app/)
