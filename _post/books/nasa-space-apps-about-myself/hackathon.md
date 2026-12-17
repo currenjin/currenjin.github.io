@@ -23,6 +23,10 @@ Tech Innovator Recognition. 기술 혁신상. 상상하지도 못한 부문에�
 
 관측 가능한 우주는 반지름만 해도 465억 광년이다. 계속 팽창하고 있는 우주에서 우리의 존재란 얼마나 덧없는가? 그러면서도 그 아득한 우주에 만약 우리밖에 없다면, 서로를 좀 더 아껴야 하지 않을까 싶다.
 
+![지름 약 930억 광년인 관측 가능한 우주의 모의 그림](https://github.com/user-attachments/assets/ccf9d6b7-ec7f-458e-b29c-f81b556b6b4b)
+
+출처: Andrew Z. Colvin, [Observable Universe with Measurements 01](https://commons.wikimedia.org/wiki/File:Observable_Universe_with_Measurements_01.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
 최근 나는 해커톤을 즐긴다. 짧은 시간 동안 몰입해 무언가를 만드는 게 좋다.
 
 요즘은 AI를 쓰며 컨텍스트 스위칭이 잦다 보니, 일할 때 한 가지에 깊이 몰입하는 즐거움을 느낀 지 오래다. 해커톤에 가면 그 즐거움을 다시 느낀다. 매번 새로 배우는 것도 있고.
