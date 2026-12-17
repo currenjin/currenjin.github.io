@@ -13,9 +13,6 @@ public: true
 
 이번 글은 2부작으로 구성했다. 1부에서는 해커톤의 후기, 2부에서는 이후 계속 남아있는 여운에 대해 주로 다룰 것이다.
 
-- [1부: 해커톤에 대하여](/posts/chapters/nasa-space-apps-about-myself/hackathon/)
-- 2부: 나에 대하여 (집필 예정)
-
 ### 참여
 
 나는 우주에 대한 동경이 있다.
@@ -23,9 +20,10 @@ public: true
 
 관측 가능한 우주는 반지름만 해도 **465억 광년**이다. 계속 팽창하고 있는 우주에서 우리의 존재란 얼마나 덧없는가? 그러면서도 그 아득한 우주에 만약 우리밖에 없다면, 서로를 좀 더 아껴야 하지 않을까 싶다.
 
-![지름 약 930억 광년인 관측 가능한 우주의 모의 그림](https://github.com/user-attachments/assets/6f565df0-9cf7-4726-b092-884ee614089f){: style="width: 50%;"}
-
-출처: Andrew Z. Colvin, [Observable Universe with Measurements 01](https://commons.wikimedia.org/wiki/File:Observable_Universe_with_Measurements_01.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). 크기 조정 및 JPEG 변환.
+<figure style="margin: 0 0 1em;">
+  <img src="https://github.com/user-attachments/assets/6f565df0-9cf7-4726-b092-884ee614089f" alt="지름 약 930억 광년인 관측 가능한 우주의 모의 그림" style="width: 50%;">
+  <figcaption style="font-size: 0.75em; line-height: 1.5;">출처: Andrew Z. Colvin, <a href="https://commons.wikimedia.org/wiki/File:Observable_Universe_with_Measurements_01.png">Observable Universe with Measurements 01</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. 크기 조정 및 JPEG 변환.</figcaption>
+</figure>
 
 최근 나는 해커톤을 즐긴다. 짧은 시간 동안 몰입해 무언가를 만드는 게 좋다.
 
@@ -94,7 +92,7 @@ Jezero 분화구에 도착했다고 해서 아무 데나 가볼 수는 없다. �
 두 항목에 각각 45.7%와 25.7%의 가중치를 곱해 더한 뒤, 두 가중치의 합인 71.4%로 나눴다. 이 값을 100점 만점으로 환산하니 약 84점이었다.
 기본 설정에서 우리가 비교한 탐사 후보지 중 가장 높은 점수였다.
 
-84점은 생명의 흔적을 발견할 확률이 아니라, 우리가 정한 기준으로 먼저 살펴볼 만하다는 뜻이다.
+**84점은 생명의 흔적을 발견할 확률이 아니라, 우리가 정한 기준으로 먼저 살펴볼 만하다는 뜻이다.**
 관제사가 어느 기준을 더 중요하게 볼지 순서를 바꾸면 지도 전체의 점수도 다시 계산된다.
 
 ![관측 자료에서 탐사 점수를 계산하는 과정](https://github.com/user-attachments/assets/8a594f9e-2a2a-44ab-b41d-7e106aa529da)
@@ -148,7 +146,7 @@ Jezero 분화구에 도착했다고 해서 아무 데나 가볼 수는 없다. �
 
 상을 받는다면 데이터 활용 부문이 아닐까 생각했다. 그런데 Tech Innovator Recognition을 발표하는 순서에 team navis가 불렸다.
 
-이게 무슨! 듣자마자 소리를 질렀다. 동료와 나는 이게 무슨 일이냐며 바로 단톡방에 소식을 보냈다. 팀원들도 믿기지 않는다는 반응이었다.
+**이게 무슨! 듣자마자 소리를 질렀다.** 동료와 나는 이게 무슨 일이냐며 바로 단톡방에 소식을 보냈다. 팀원들도 믿기지 않는다는 반응이었다.
 
 ![Areographic Tech Innovator Recognition 수상 사진](https://github.com/user-attachments/assets/2413f8e3-5afe-4332-ab47-6ae590c6ccde){: style="width: 66.67%;"}
 
