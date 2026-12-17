@@ -40,15 +40,6 @@
     wrapper.setAttribute('aria-label', label);
     parent.replaceChild(wrapper, image);
     wrapper.appendChild(image);
-
-    const action = doc.createElement('a');
-    action.className = 'diagram-open';
-    action.href = href;
-    action.target = '_blank';
-    action.rel = 'noopener noreferrer';
-    action.setAttribute('aria-label', label);
-    action.textContent = '원본 크기로 보기 ↗';
-    parent.insertBefore(action, wrapper.nextSibling);
   }
 
   function mount(doc) {

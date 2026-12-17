@@ -28,26 +28,27 @@ function fixture(options={}) {
 }
 function moduleAPI(){assert.ok(api,'shared content image enhancement must exist');return api}
 
-test('loaded prose images get an original link and a visible new-tab action without changing image attributes',()=>{
+test('loaded prose images get a single new-tab link without changing image attributes',()=>{
   const {doc,img,parent}=fixture();const before={...img.attrs};moduleAPI().mount(doc)
-  const wrapper=parent.children[0],action=parent.children[1]
+  const wrapper=parent.children[0]
+  assert.equal(parent.children.length,1)
   assert.equal(wrapper.tagName,'A');assert.equal(wrapper.className,'diagram-image');assert.equal(wrapper.children[0],img)
-  assert.equal(wrapper.href,img.src);assert.equal(action.href,img.src);assert.equal(action.className,'diagram-open')
-  assert.equal(wrapper.target,'_blank');assert.equal(action.target,'_blank');assert.match(action.rel,/noopener/)
-  assert.equal(action.textContent,'원본 크기로 보기 ↗');assert.match(wrapper.getAttribute('aria-label'),/새 탭/)
+  assert.equal(wrapper.href,img.src)
+  assert.equal(wrapper.target,'_blank');assert.match(wrapper.rel,/noopener/)
+  assert.match(wrapper.getAttribute('aria-label'),/새 탭/)
   assert.match(wrapper.getAttribute('aria-label'),/원본 그림 설명/)
-  assert.match(action.getAttribute('aria-label'),/원본 그림 설명/)
+
   assert.deepEqual(img.attrs,before)
 })
 
 test('mount is idempotent and authored image links are preserved',()=>{
-  const f=fixture();moduleAPI().mount(f.doc);moduleAPI().mount(f.doc);assert.equal(f.parent.children.length,2)
+  const f=fixture();moduleAPI().mount(f.doc);moduleAPI().mount(f.doc);assert.equal(f.parent.children.length,1)
   const linked=fixture({linked:true});moduleAPI().mount(linked.doc);assert.equal(linked.img.parentElement,linked.parent);assert.equal(linked.parent.children.length,1)
 })
 
 test('lazy images are enhanced only after a successful load',()=>{
   const f=fixture({complete:false,naturalWidth:0,naturalHeight:0});moduleAPI().mount(f.doc);assert.equal(f.parent.children.length,1)
-  f.img.naturalWidth=760;f.img.naturalHeight=520;f.img.complete=true;f.img.fire('load');assert.equal(f.parent.children.length,2)
+  f.img.naturalWidth=760;f.img.naturalHeight=520;f.img.complete=true;f.img.fire('load');assert.equal(f.parent.children.length,1);assert.equal(f.parent.children[0].className,'diagram-image')
 })
 
 test('tracking pixels, broken images and unsafe or embedded URLs stay untouched',()=>{
@@ -59,5 +60,5 @@ test('tracking pixels, broken images and unsafe or embedded URLs stay untouched'
 test('picture elements are wrapped around the picture rather than breaking its image structure',()=>{
   const f=fixture({picture:true});moduleAPI().mount(f.doc)
   assert.equal(f.img.parentElement,f.parent);assert.equal(f.container.children[0].children[0],f.parent)
-  assert.equal(f.container.children[1].className,'diagram-open')
+  assert.equal(f.container.children.length,1)
 })
