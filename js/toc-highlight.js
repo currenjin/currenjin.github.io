@@ -4,7 +4,7 @@
     const tocRoot = document.querySelector(TOC_ID);
     const postContent = document.querySelector(".wiki-article .prose, .post-content");
 
-    if (!tocRoot || !postContent) {
+    if (!tocRoot || tocRoot.hidden || !postContent) {
         return;
     }
 
@@ -14,7 +14,8 @@
     tocToggle.className = 'wiki-toc-toggle';
     tocToggle.setAttribute('aria-controls', 'markdown-toc');
     tocToggle.setAttribute('aria-expanded', 'false');
-    tocToggle.textContent = '목차 보기';
+    const readingPage = document.querySelector('.reading-page');
+    tocToggle.textContent = readingPage ? '이 글의 목차' : '목차 보기';
     tocRoot.before(tocToggle);
 
     let activeTocLink = null;
@@ -45,7 +46,7 @@
     const setTocOpen = (isOpen) => {
         tocRoot.hidden = !isOpen;
         tocToggle.setAttribute('aria-expanded', String(isOpen));
-        tocToggle.textContent = isOpen ? '목차 닫기' : '목차 보기';
+        if (!readingPage) tocToggle.textContent = isOpen ? '목차 닫기' : '목차 보기';
         if (isOpen) revealTocLink(activeTocLink);
     };
 

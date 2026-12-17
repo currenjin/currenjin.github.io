@@ -39,7 +39,9 @@ function visible(m) {
         assert.equal(await page.locator('.article-layout + .reading-series ~ .post-comments').count(), 1);
         assert.equal(await page.locator('.reading-chapter-nav a:not([rel]), .reading-series a[target]').count(), 0);
         assert.deepEqual(await series.evaluateAll(ns => ns.map(n => n.id)), ['reading-series-top', 'reading-series-bottom']);
-        assert.equal(await series.first().innerHTML(), await series.last().innerHTML());
+        assert.equal(await series.first().locator('ol').innerHTML(), await series.last().locator('ol').innerHTML());
+        assert.equal(await series.first().locator('summary').innerText(), '시리즈 전체');
+        assert.match(await series.last().locator('summary').innerText(), /바칼로레아[\s\S]*현재 장/);
         const header = await page.locator('.site-head').boundingBox();
         const mark = await page.locator('.wordmark').boundingBox();
         assert(Math.abs(mark.y + mark.height / 2 - header.y - header.height / 2) < 1);
@@ -51,9 +53,9 @@ function visible(m) {
         for (const nav of [series.last(), series.first()]) {
           const summary = nav.locator('summary');
           assert.equal(await nav.locator('details').evaluate(d => d.open), false);
-          assert(await summary.innerText().then(t => t.includes('바칼로레아') && t.includes('현재 장') && !t.includes(' · ')));
           await summary.focus(); await page.keyboard.press('Enter');
           assert.equal(await nav.locator('details').evaluate(d => d.open), true);
+          assert.match(await nav.locator('details').innerText(), /바칼로레아[\s\S]*현재 장/);
           assert.equal(await nav.locator('.reading-series-chapters a').count(), 9);
           assert.equal(await nav.locator('[aria-current="page"]').getAttribute('href'), articlePath);
           await page.keyboard.press('Space');
@@ -63,18 +65,26 @@ function visible(m) {
         if (evidence) await page.screenshot({ path: path.join(evidence, `series-${width}-${theme}.png`) });
       } else {
         assert.equal(await page.locator('.reading-series,.reading-chapter-nav').count(), 0);
+        assert.equal(await page.locator('main h1').count(), 1);
+        assert.equal(await page.locator('.article-head h1').getAttribute('id'), 'grafana-loki-tempo-정리');
+        assert.equal(await page.locator('#markdown-toc a[href="#grafana-loki-tempo-정리"]').count(), 0);
+        assert.equal(await page.locator('#markdown-toc > li > a').first().getAttribute('href'), '#1-왜-3개를-같이-쓰는가');
+        assert.deepEqual(await page.locator('.prose > p').first().evaluate(p => [getComputedStyle(p).fontSize, getComputedStyle(p).lineHeight]), ['18px', '32.04px']);
       }
       results.push({ articleKind, width, theme, action: 'series-or-standalone-keyboard-overflow', passed: true });
       assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
       const links = await page.locator('#markdown-toc a').evaluateAll(links => links.map(a => ({ id: a.id, href: a.getAttribute('href') })));
       assert(links.length > 15, 'Use a genuinely long article TOC');
+      if (width > 760) assert.equal(await page.locator('#markdown-toc').evaluate(t => getComputedStyle(t, '::before').content), '"이 글의 목차"');
       if (width <= 760) {
+        assert.equal(await page.locator('.wiki-toc-toggle').innerText(), '이 글의 목차');
         assert.equal(await page.locator('#markdown-toc').evaluate(t => t.hidden), true);
         await page.evaluate(() => window.scrollTo(0, 1000)); await page.waitForTimeout(80);
         assert.equal((await metrics(page)).hidden, true);
         assert.equal((await metrics(page)).scroll, 0);
         await page.locator('.wiki-toc-toggle').click();
         assert.equal(await page.locator('.wiki-toc-toggle').getAttribute('aria-expanded'), 'true');
+        assert.equal(await page.locator('.wiki-toc-toggle').innerText(), '이 글의 목차');
       }
       // Only target headings that can reach the activation threshold: short
       // question-only chapters may hit the page's maximum scroll first.

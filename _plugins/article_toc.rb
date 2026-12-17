@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 require 'kramdown'
 require 'cgi'
+require 'strscan'
+require_relative 'reading_links'
 module ArticleToc
   def self.text(element)
     return element.value.code_point.chr(Encoding::UTF_8) if element.type == :entity
@@ -8,7 +10,58 @@ module ArticleToc
     element.children.map { |child| text(child) }.join
   end
 
+  # Consume one rendered list without interpreting quoted attributes as tags.
+  # Keep its original inner bytes, including inline markup and deeper lists.
+  def self.list_contents(scanner)
+    start = scanner.pos
+    depth = 1
+    until scanner.eos?
+      next if scanner.skip(/[^<]+/)
+      tag = scanner.scan(ReadingLinks::TAG) || scanner.scan(%r{</[a-z0-9]+>}i)
+      return unless tag
+      depth += 1 if tag.match?(/\A<ul\b/i)
+      depth -= 1 if tag == '</ul>'
+      return scanner.string.byteslice(start...scanner.pos - tag.bytesize) if depth.zero?
+    end
+    nil
+  end
+
   module Filters
+    def wiki_article(input, title, enabled = true)
+      html = article_toc(input, enabled)
+      original = { 'html' => html }
+      scanner = StringScanner.new(html)
+      scanner.skip(/\s*/)
+      opening = scanner.scan(/<ul id="markdown-toc">/)
+      if opening
+        return original unless scanner.scan(%r{\s*<li><a href="#([^"<>]+)" id="markdown-toc-\1">([^<]+)</a>\s*})
+        root_id, label = scanner[1], scanner[2]
+        children = scanner.skip(/<ul>/) ? ArticleToc.list_contents(scanner) : ''
+        return original unless children && scanner.skip(%r{\s*</li>})
+        siblings = ArticleToc.list_contents(scanner)
+        return original unless siblings
+        scanner.skip(/\s*/)
+      end
+
+      # Only an unadorned first heading is interchangeable with the page title.
+      return original unless scanner.scan(%r{<h1 id="([^"<>]+)">([^<]+)</h1>})
+      id, text = scanner[1], scanner[2]
+      return original unless CGI.unescapeHTML(text).strip == CGI.unescapeHTML(title.to_s).strip
+      return original if opening && (root_id != id || label != text)
+
+      result = { 'title_id' => CGI.unescapeHTML(id), 'html' => scanner.rest }
+      if opening
+        result['toc_id'] = "markdown-toc-#{result['title_id']}"
+        items = children + siblings
+        if items.strip.empty?
+          result['empty_toc'] = true
+        else
+          result['html'] = opening + items + "</ul>\n" + scanner.rest
+        end
+      end
+      result
+    end
+
     # Parse rendered HTML with Jekyll's existing parser, but NEVER serialize the
     # body again. Read original IDs and prefix only navigation; no new gems.
     def article_toc(input, enabled = true)

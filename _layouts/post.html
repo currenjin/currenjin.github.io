@@ -2,7 +2,7 @@
 layout: default
 ---
 {% if page.public == true %}
-<main id="main" class="article-page wiki-article post-article">
+<main id="main" class="article-page wiki-article post-article{% unless page.format == 'short' %} reading-page{% endunless %}">
   <header class="article-head">
     <div class="eyebrow article-kicker"><a href="{{ '/posts/' | relative_url }}">post</a>{% if page.archive_book %} <a href="{{ page.archive_book.url | relative_url }}">{{ page.archive_book.title | escape }}</a>{% endif %}</div>
     {% unless page.format == 'short' %}<div class="article-title-row"><h1>{{ page.title | escape }}</h1></div>{% endunless %}
@@ -16,5 +16,5 @@ layout: default
   {% include reading-chapter-nav.html %}
   {% include comment.html %}
 </main>
-<script defer src="{{ '/js/toc-highlight.js?v=4' | relative_url }}"></script>
+<script defer src="{{ '/js/toc-highlight.js?v=5' | relative_url }}"></script>
 {% endif %}

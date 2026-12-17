@@ -3,8 +3,42 @@ require 'minitest/autorun'
 # standard-library test runner first, then activate the existing Jekyll bundle.
 require 'bundler/setup'
 require_relative '../_plugins/article_toc'
+require 'kramdown-parser-gfm'
 class ArticleTocTest < Minitest::Test
   include ArticleToc::Filters
+  def test_wiki_promotes_only_first_title_and_keeps_nested_links_and_later_roots
+    title = 'Grafana, Loki, Tempo 정리'
+    body = Kramdown::Document.new("* TOC\n{:toc}\n\n# #{title}\n\nIntro [link](x.md)[^1]\n\n## Child\n\n### Nested\n\n# Other\n\n[^1]: Note", input: 'GFM').to_html
+    result = wiki_article(body, title)
+    id = result.fetch('title_id')
+    assert_equal 'grafana-loki-tempo-정리', id
+    assert_equal "markdown-toc-#{id}", result['toc_id']
+    html = result.fetch('html')
+    assert_match(/\A<ul id="markdown-toc">\s*<li><a href="#child"/, html)
+    assert_equal %w[child nested other], html.scan(/<a href="#([^"]+)" id="markdown-toc-/).flatten
+    assert html.end_with?(body.split('</h1>', 2).last)
+    refute_includes html, title
+  end
+
+  def test_wiki_no_outline_generated_outline_and_title_only
+    title = '<h1 id="one">A &amp; B</h1>'
+    rest = '<p>Intro</p><h2 id="two">Two</h2>'
+    assert_equal rest, wiki_article(title + rest, 'A & B', false)['html']
+    assert_equal 'one', wiki_article(title, 'A & B', false)['title_id']
+    assert_equal '', wiki_article(title, 'A & B')['html']
+    assert_equal article_toc(rest), wiki_article(title + rest, 'A & B')['html']
+  end
+
+  def test_wiki_preserves_nonleading_distinct_and_semantic_titles
+    heading = '<h1 id="one">Title</h1>'
+    ["<p>Intro</p>#{heading}", "<blockquote>#{heading}</blockquote>", '<p>No heading</p>',
+     heading.sub('Title', 'title'), heading.sub('Title', '<code>Title</code>'),
+     heading.sub('Title', '<a href="x.md">Title</a>'), heading.sub('id=', 'lang="en" id='),
+     '<ul id="markdown-toc"><li>Custom</li></ul>' + heading].each do |body|
+      assert_equal({ 'html' => article_toc(body) }, wiki_article(body, 'Title'))
+    end
+  end
+
   def test_generates_from_rendered_headings_without_changing_body
     body = '<h2 id="original">Original &amp; exact</h2><p>Question bytes.</p><h3 id="child">Child</h3><h2 id="next">Next</h2>'
     result = article_toc(body)
