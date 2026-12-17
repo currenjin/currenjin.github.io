@@ -1,4 +1,18 @@
 # Authored books only. Examples live in excluded docs/tests, never here.
+- id: nasa-space-apps-about-myself
+  title: "NASA Space Apps & About Myself"
+  intro: ""
+  public: true
+  state: planned
+  date: 2026-12-17 13:07:06 +0900
+  updated: 2026-12-17 13:07:06 +0900
+  chapters:
+    - id: hackathon
+      title: "해커톤에 대하여"
+      state: planned
+    - id: myself
+      title: "나에 대하여"
+      state: planned
 - id: questions-in-mathematics
   title: "수학의 질문들"
   intro: ""
