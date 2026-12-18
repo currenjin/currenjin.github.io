@@ -126,6 +126,9 @@ Reference with bracket: [[fixture-last]][ref[part].
     last = (site / 'wiki/fixture-last/index.html').read_text()
     assert '<details>' in first and '<details open' not in first
     assert '<summary><span class="reading-series-title">Scratch series</span></summary>' in first
+    assert first.count('id="reading-series-top"') == first.count('id="reading-series-bottom"') == 1
+    assert first.count('<summary><span class="reading-series-title">Scratch series</span></summary>') == 2
+    assert first.index('id="reading-series-top"') < first.index('Question untouched.') < first.index('id="reading-series-bottom"')
     assert '현재 장' not in first
     assert 'href="/wiki/fixture-first/" aria-current="page"' in first
     assert 'rel="next" href="/wiki/fixture-last/"' in first

@@ -11,7 +11,7 @@ layout: default
     {% if page.source_url %}<p class="article-meta"><span>원문: <a href="{{ page.source_url | escape }}" target="_blank" rel="noopener noreferrer">{{ page.source_name | default: '출처' | escape }}</a></span> <span>{{ page.source_date | date: '%Y.%m.%d' }}</span></p>{% endif %}
   </header>
   {% include reading-series.html %}
-  <div class="article-layout article-layout--single"><article class="prose{% if page.format == 'short' %} short-post-body{% endif %}">{{ content | article_toc: page.toc | reading_links: page.url, site.url }}</article></div>
+  <div class="article-layout article-layout--single"><article class="prose{% if page.format == 'short' %} short-post-body{% endif %}">{{ content | article_toc: page.toc | reading_links: page.url, site.url | reading_images }}</article></div>
   {% include reading-series.html position='bottom' %}
   {% include reading-chapter-nav.html %}
   {% include comment.html %}

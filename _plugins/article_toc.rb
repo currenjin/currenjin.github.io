@@ -4,6 +4,9 @@ require 'cgi'
 require 'strscan'
 require_relative 'reading_links'
 module ArticleToc
+  COVER_PARAGRAPH = %r{<p>\s*<img\b(?:[^"'<>]|"[^"]*"|'[^']*')*>\s*</p>}i
+  LEGACY_TOC_MARKER = %r{<ul>\s*<li>TOC</li>\s*</ul>}
+
   def self.text(element)
     return element.value.code_point.chr(Encoding::UTF_8) if element.type == :entity
     return element.value.to_s if %i[text codespan].include?(element.type)
@@ -43,20 +46,25 @@ module ArticleToc
         scanner.skip(/\s*/)
       end
 
+      prefix = scanner.scan(COVER_PARAGRAPH)
+      prefix ||= scanner.scan(LEGACY_TOC_MARKER) if opening
+      prefix = prefix.to_s + (prefix ? scanner.scan(/\s*/).to_s : '')
+
       # Only an unadorned first heading is interchangeable with the page title.
       return original unless scanner.scan(%r{<h1 id="([^"<>]+)">([^<]+)</h1>})
       id, text = scanner[1], scanner[2]
       return original unless CGI.unescapeHTML(text).strip == CGI.unescapeHTML(title.to_s).strip
       return original if opening && (root_id != id || label != text)
 
-      result = { 'title_id' => CGI.unescapeHTML(id), 'html' => scanner.rest }
+      body = prefix + scanner.rest
+      result = { 'title_id' => CGI.unescapeHTML(id), 'html' => body }
       if opening
         result['toc_id'] = "markdown-toc-#{result['title_id']}"
         items = children + siblings
         if items.strip.empty?
           result['empty_toc'] = true
         else
-          result['html'] = opening + items + "</ul>\n" + scanner.rest
+          result['html'] = opening + items + "</ul>\n" + body
         end
       end
       result

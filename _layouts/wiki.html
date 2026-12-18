@@ -15,7 +15,8 @@ layout: document
     </div>
     {% if page.summary %}<p class="summary">{{ page.summary }}</p>{% endif %}<p class="article-meta"><span>created {{ page.date | date: '%Y.%m.%d' }}</span> <span>updated {{ page.updated | date: '%Y.%m.%d' }}</span>{% if char_count > 500 %} <span>{{ reading_minutes }}분</span>{% endif %}</p>{% if page.tags %}<div class="tags article-tags">{% for tag in page.tags %}<span>#{{ tag }}</span>{% endfor %}</div>{% endif %}<div id="parent-list"></div><div class="article-tools"><a href="{{ site.edit }}/{{ thisName }}.md">편집하기</a><a href="{{ site.issue }}?title={{ page.title | url_encode }}&body=의견을%20남겨주세요">의견 남기기</a></div></header>
   {% include reading-series.html %}
-  <div class="article-layout article-layout--single"><article class="prose">{{ reading.html | reading_links: page.url, site.url }}</article></div>
+  <div class="article-layout article-layout--single"><article class="prose">{{ reading.html | reading_links: page.url, site.url | reading_images }}</article></div>
+  {% include reading-series.html position='bottom' %}
   {% include reading-chapter-nav.html %}
   {% if page.comment != false %}{% include comment.html %}{% endif %}
 </main>
