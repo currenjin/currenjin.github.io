@@ -53,8 +53,9 @@ try:
                 page.goto(args.url,wait_until='networkidle')
                 page.evaluate('document.fonts.ready')
                 assert page.locator('.personal-intro > p').count()==3
-                assert page.locator('.home-inspiration-links a').all_text_contents()==['Phi Institute of Design','Apple','pgLang','John Grib']
-                assert page.locator('.home-inspiration').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')==13
+                credits=page.locator('.home-inspiration:not([data-home-elsewhere])')
+                assert credits.locator('a').all_text_contents()==['Phi Institute of Design','Apple','pgLang','John Grib','Bionic Reading']
+                assert credits.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')==13
                 for ident in ['song','cosmos']:
                     trigger=page.locator(f'[data-home-note="{ident}"]')
                     panel=page.locator(f'#home-note-{ident}')

@@ -37,6 +37,17 @@ test('notes assets are root-only and separate from article and scene code', () =
   assert.doesNotMatch(js, /cursor-follow|\.animate\(|Math\.exp|translate3d|lastPaint/)
 })
 
+test('Home links to all three approved profiles between the introduction and credits', () => {
+  const home = read('index.html')
+  const group = home.match(/<\/p>\s*<div class="home-inspiration" data-home-elsewhere>\s*<span>Elsewhere<\/span>\s*<div class="home-inspiration-links">([\s\S]*?)<\/div>\s*<\/div>\s*<div class="home-inspiration">\s*<span>Inspired by<\/span>/)
+  assert.ok(group, 'profile links use the credit style and sit between prose and credits')
+  assert.deepEqual([...group[1].matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(match => match.slice(1)), [
+    ['https://github.com/currenjin', 'GitHub'],
+    ['https://www.linkedin.com/in/daniel-jeong-aa97b3195/', 'LinkedIn'],
+    ['https://www.instagram.com/currenjin/', 'Instagram']
+  ])
+})
+
 test('Home inspiration credits retain the approved English names and destinations', () => {
   const home = read('index.html')
   assert.match(home, /Inspired by/)
