@@ -19,3 +19,10 @@ AI가 코드를 써 주면 일은 빨리 끝난다. 그런데 예전에는 코�
 원문: *Raising Seniors: Rethinking How We Grow Engineers in the Age of AI*, *Enterprise Technology Leadership Journal*, 2026년 가을호. Kent Beck, Jondavid Black, Cornelia Davis, Shawn Minto, Dan Neff, Ezra Savard, Adam Zimman. © IT Revolution 2026.
 
 이 PDF는 한국어로 번역하고 조판한 비공식 번역본이다. 원문과 번역본에는 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)이 적용된다.
+
+한국어 번역본 링크를 원문 발행처인 IT Revolution에 전달했다. IT Revolution은 이 링크를 원저자들과 독자들에게도 공유하겠다고 답했다.
+
+<figure>
+  <img src="https://github.com/user-attachments/assets/dd83e67e-6be7-477f-a2f1-8f469b91b089" alt="IT Revolution이 한국어 번역본 링크를 원저자들과 독자들에게 공유하겠다고 답한 이메일" width="908" height="176" loading="lazy" />
+  <figcaption>IT Revolution의 답장</figcaption>
+</figure>
