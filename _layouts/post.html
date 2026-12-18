@@ -4,7 +4,7 @@ layout: default
 {% if page.public == true %}
 <main id="main" class="article-page wiki-article post-article{% unless page.format == 'short' %} reading-page{% endunless %}">
   <header class="article-head">
-    <div class="eyebrow article-kicker"><a href="{{ '/posts/' | relative_url }}">post</a>{% if page.archive_book %} <a href="{{ page.archive_book.url | relative_url }}">{{ page.archive_book.title | escape }}</a>{% endif %}</div>
+    <div class="eyebrow article-kicker{% if page.archive_book %} article-kicker--series{% endif %}">{% if page.archive_book %}<span class="article-kicker-section">{% endif %}<a href="{{ '/posts/' | relative_url }}">post</a>{% if page.archive_book %} <span aria-hidden="true">/</span></span> <a href="{{ page.archive_book.url | relative_url }}">{{ page.archive_book.title | escape }}</a>{% endif %}</div>
     {% unless page.format == 'short' %}<div class="article-title-row"><h1>{{ page.title | escape }}</h1></div>{% endunless %}
     {% if page.summary %}<p class="summary">{{ page.summary | escape }}</p>{% endif %}
     <p class="article-meta"><span>created {{ page.date | date: '%Y.%m.%d' }}</span> <span>updated {{ page.updated | default: page.date | date: '%Y.%m.%d' }}</span></p>

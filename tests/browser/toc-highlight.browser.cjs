@@ -40,8 +40,10 @@ function visible(m) {
         assert.equal(await page.locator('.reading-chapter-nav a:not([rel]), .reading-series a[target]').count(), 0);
         assert.deepEqual(await series.evaluateAll(ns => ns.map(n => n.id)), ['reading-series-top', 'reading-series-bottom']);
         assert.equal(await series.first().locator('ol').innerHTML(), await series.last().locator('ol').innerHTML());
-        assert.equal(await series.first().locator('summary').innerText(), '시리즈 전체');
-        assert.match(await series.last().locator('summary').innerText(), /바칼로레아[\s\S]*현재 장/);
+        const title = await page.locator('.article-kicker > a').innerText();
+        assert.match(title, /바칼로레아/);
+        assert.equal(await page.locator('.article-kicker').textContent(), `post / ${title}`);
+        assert.deepEqual(await series.locator('summary').allTextContents(), [title, title]);
         const header = await page.locator('.site-head').boundingBox();
         const mark = await page.locator('.wordmark').boundingBox();
         assert(Math.abs(mark.y + mark.height / 2 - header.y - header.height / 2) < 1);
@@ -55,9 +57,10 @@ function visible(m) {
           assert.equal(await nav.locator('details').evaluate(d => d.open), false);
           await summary.focus(); await page.keyboard.press('Enter');
           assert.equal(await nav.locator('details').evaluate(d => d.open), true);
-          assert.match(await nav.locator('details').innerText(), /바칼로레아[\s\S]*현재 장/);
+          assert.doesNotMatch(await nav.locator('details').innerText(), /현재 장|시리즈 전체/);
           assert.equal(await nav.locator('.reading-series-chapters a').count(), 9);
           assert.equal(await nav.locator('[aria-current="page"]').getAttribute('href'), articlePath);
+          assert.equal(await nav.locator('[aria-current="page"]').evaluate(a => getComputedStyle(a).fontWeight), '700');
           await page.keyboard.press('Space');
           assert.equal(await nav.locator('details').evaluate(d => d.open), false);
         }

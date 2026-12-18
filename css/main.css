@@ -113,17 +113,16 @@
 .post-article > .article-layout + .reading-series { margin-block:32px; }
 .post-article > .reading-series + .reading-chapter-nav { margin-top:0; padding-top:0; border-top:0; }
 .wiki-article .reading-series,.wiki-article .reading-chapter-nav { width:min(100%,720px); margin-inline:auto; }
-.reading-series summary { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; min-height:0; cursor:pointer; color:var(--ink); font:14px/1.7 var(--sans); overflow-wrap:anywhere; }
-.reading-series summary::before { content:"+"; color:var(--muted); }
-.reading-series details[open] > summary::before { content:"−"; }
+.reading-series summary { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; cursor:pointer; color:var(--ink); font:14px/1.7 var(--sans); overflow-wrap:anywhere; }
+.reading-series summary::after { content:"+" / ""; color:var(--muted); }
+.reading-series details[open] > summary::after { content:"−" / ""; }
 .reading-series-title { font-weight:600; }
-.reading-series-current { display:inline; margin:0; color:var(--soft); font-size:13px; }
 .reading-series summary:focus-visible,.reading-series-chapters a:focus-visible { outline:2px solid var(--focus); outline-offset:4px; }
 .reading-series-chapters { margin:16px 0 0; padding-left:1.6em; color:var(--soft); font:14px/1.7 var(--sans); }
 .reading-series-chapters li { padding:5px 0; overflow-wrap:anywhere; }
-.reading-series-chapters a { display:block; padding:4px 8px; color:var(--soft); text-decoration:none; border-left:2px solid transparent; }
+.reading-series-chapters a { color:var(--soft); text-decoration:none; }
 .reading-series-chapters a:hover { color:var(--accent); text-decoration:underline; }
-.reading-series-chapters a[aria-current="page"] { color:var(--accent); border-left-color:var(--accent); background:var(--reading-selection-bg); font-weight:600; }
+.reading-series-chapters a[aria-current="page"] { color:var(--ink); font-weight:700; }
 .reading-series-chapters small { margin-left:8px; color:var(--muted); }
 .post-chapter-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font:13px/1.7 var(--sans); }
 .post-chapter-nav a { text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
@@ -235,6 +234,8 @@ details[open] summary .entry-title::after { content:" −"; }
 .catalog-summary.short-post-body > :first-child { margin-top:0; }
 .home .entry > .short-post-body { grid-column:3; min-width:0; }
 .article-kicker { display:flex; align-items:center; gap:7px; }
+.article-kicker--series { display:block; text-transform:none; overflow-wrap:anywhere; }
+.article-kicker--series .article-kicker-section { white-space:nowrap; }
 .article-title-row { position:relative; display:flex; align-items:baseline; gap:8px; width:fit-content; max-width:100%; }
 .article-title-row h1 { min-width:0; }
 .ai-disclosure { position:relative; display:inline-flex; flex:0 0 auto; color:var(--muted); font-family:var(--sans); text-transform:none; }
@@ -313,9 +314,7 @@ details[open] summary .entry-title::after { content:" −"; }
 .reading-page .article-meta { margin-top:14px; }
 .reading-page .article-tags,.reading-page .article-tools { margin-top:10px; }
 .reading-page #reading-series-top { padding:0; margin-bottom:28px; }
-.reading-page #reading-series-top summary { align-items:center; min-height:46px; padding:0 8px; }
-.reading-page #reading-series-top summary::before { order:2; margin-left:auto; }
-.reading-page #reading-series-top details > span { display:block; margin:8px; font-family:var(--sans); font-size:14px; overflow-wrap:anywhere; }
+.reading-page #reading-series-top summary { min-height:46px; padding:0 8px; }
 .reading-page #reading-series-top ol { margin:8px 0 16px; }
 .wiki-article .article-layout,.post-article > .post-comments { width:min(100%,720px); margin-right:auto; margin-left:auto; }
 .post-article > .post-comments { margin-top:40px; }

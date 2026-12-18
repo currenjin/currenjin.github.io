@@ -24,9 +24,11 @@ test('tables keep the approved 16px size at desktop and mobile', () => {
   assert.doesNotMatch(declarations, /(?:font-size:\s*(?:13|14)px|font:\s*(?:13|14)px\/)/)
 })
 
-test('current table-of-contents and series rows use their own selection surface', () => {
+test('the article outline keeps its selection surface while the current chapter uses weight', () => {
   assert.match(rule('.wiki-article #markdown-toc a.active-toc'), /background:var\(--reading-selection-bg\)/)
-  assert.match(rule('.reading-series-chapters a[aria-current="page"]'), /background:var\(--reading-selection-bg\)/)
+  const chapter = rule('.reading-series-chapters a[aria-current="page"]')
+  assert.match(chapter, /font-weight:700/)
+  assert.doesNotMatch(chapter, /background|border/)
   assert.match(css, /--reading-selection-bg:\s*#eee8df/)
   const dark = css.match(/:root\[data-theme="dark"\]\s*\{([^}]+)\}/)[1]
   assert.match(dark, /--reading-selection-bg:\s*#14110f/)
