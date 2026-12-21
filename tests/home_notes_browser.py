@@ -21,6 +21,7 @@ with sync_playwright() as p:
             context = browser.new_context(viewport={'width': width, 'height': height}, has_touch=width < 1000)
             context.add_init_script(f"localStorage.setItem('theme', '{theme}'); window.noteShifts=[]; new PerformanceObserver(l=>l.getEntries().forEach(e=>{{if(!e.hadRecentInput) noteShifts.push(e.value)}})).observe({{type:'layout-shift', buffered:true}})")
             page = context.new_page()
+            page.set_default_timeout(7000)
             if args.local_assets:
                 for name, mime in [('js/home-notes.js', 'text/javascript'), ('css/home-notes.css', 'text/css')]:
                     page.route(f'**/{name}*', lambda route, _request=None, source=root/name, content_type=mime: route.fulfill(path=str(source), content_type=content_type))
@@ -62,9 +63,8 @@ with sync_playwright() as p:
                     assert ' L ' in page.locator('.home-note-leader path').get_attribute('d')
                     assert page.locator('.personal-intro').bounding_box() == initial
                     assert page.locator('.ledger-head').bounding_box() == ledger
-                    # Moving away leaves the reference open without pinning the card.
+                    # Crossing just beyond the paragraph retains the preview.
                     page.mouse.move(col['x'] - 20, point['y'])
-                    page.mouse.move(box['x'] + box['width'] - 5, box['y'] + 60)
                     page.wait_for_timeout(850)
                     assert panel.is_visible(), {'id': ident, 'box': box, 'point': point, 'active': page.locator('[aria-expanded="true"][data-home-note]').all_text_contents()}
                 else:
@@ -86,7 +86,7 @@ with sync_playwright() as p:
                 assert panel.is_visible()
                 page.locator('.site-head').click(position={'x': 2, 'y': 2})
                 assert not panel.is_visible()
-            # Intentional hover still switches between the remaining paragraphs.
+            # Intentional hover still switches between the two references.
             if width > 1000:
                 for ident in ['song', 'cosmos', 'song', 'cosmos']:
                     trigger = page.locator(f'[data-home-note="{ident}"]')

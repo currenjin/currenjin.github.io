@@ -30,7 +30,12 @@
   let pending = null
   let restore = false
   function cancelSwitch() { clearTimeout(switchTimer); pending = null }
-  function pin() { pinned = true; cancelSwitch() }
+  function pin() {
+    if (!active) return
+    pinned = true
+    panelFor(active).setAttribute('data-pinned','')
+    cancelSwitch()
+  }
   function schedulePlace() {
     if (frame) return
     frame = requestAnimationFrame(() => { frame = 0; place() })
@@ -56,12 +61,15 @@
       target: event.target
     };
 
-    if (active && !pinned && !narrow.matches && !reducedMotion.matches) {
+    if (active && !pinned && !narrow.matches) {
       schedulePlace();
     }
   }
 
   document.addEventListener('pointermove', trackCursor, {capture: true, passive: true});
+  document.addEventListener('pointerout',event => {
+    if (active && !pinned && !narrow.matches && event.pointerType === 'mouse' && event.relatedTarget === null) dismiss()
+  })
   reducedMotion.addEventListener('change', schedulePlace);
 
   function cursorFragment(trigger, tracking) {
@@ -114,6 +122,16 @@
       return;
     }
 
+    const paragraph = active.closest('p');
+    const paragraphBox = paragraph.getBoundingClientRect();
+    const offscreen = paragraphBox.bottom <= 0 || paragraphBox.top >= innerHeight || paragraphBox.right <= 0 || paragraphBox.left >= innerWidth;
+    const lineHeight = parseFloat(getComputedStyle(paragraph).lineHeight);
+    const padding = Math.min(96, Number.isFinite(lineHeight) ? lineHeight * 3 : 72);
+    if (offscreen || (!pinned && cursor && distance(paragraphBox,cursor.x,cursor.y) > padding ** 2)) {
+      dismiss(panel.contains(document.activeElement));
+      return;
+    }
+
     const tracking = !pinned && !reducedMotion.matches && cursor !== null;
     const fragment = cursorFragment(active, tracking);
 
@@ -160,7 +178,7 @@
         inset,
         maxLeft
       );
-      top = clamp(active.closest('p').getBoundingClientRect().top, inset, maxTop);
+      top = clamp(paragraphBox.top, inset, maxTop);
       endX = right ? fragment.right : fragment.left;
     }
 
@@ -182,7 +200,7 @@
     if (!active) return
     const previous = active
     resetCursorConnector()
-    panels.forEach(panel => { panel.hidden = true })
+    panels.forEach(panel => { panel.hidden = true; panel.removeAttribute('data-pinned') })
     triggers.forEach(trigger => trigger.setAttribute('aria-expanded','false'))
     active = null
     pinned = false
@@ -209,7 +227,11 @@
   notes.dataset.enhanced = ''
   function open(trigger,selected = false) {
     cancelSwitch()
-    panels.forEach(panel => { panel.hidden = panel !== panelFor(trigger) })
+    const selectedPanel = panelFor(trigger)
+    panels.forEach(panel => {
+      panel.hidden = panel !== selectedPanel
+      panel.toggleAttribute('data-pinned',selected && panel === selectedPanel)
+    })
     triggers.forEach(item => item.setAttribute('aria-expanded',String(item === trigger)))
     resetCursorConnector(selected)
     active = trigger

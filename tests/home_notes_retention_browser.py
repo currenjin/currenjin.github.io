@@ -28,7 +28,9 @@ with sync_playwright() as p:
     cosmos = page.locator('#home-note-cosmos')
     page.mouse.move(*point(page, 'song'))
     song.wait_for(state='visible')
-    page.mouse.move(8, 8)
+    paragraph = page.locator('.personal-intro p').first.bounding_box()
+    nearby = (paragraph['x']-12, paragraph['y']+paragraph['height']/2)
+    page.mouse.move(*nearby)
     page.wait_for_timeout(1100)
     assert song.is_visible(), 'reading note vanished when pointer left the paragraph'
     box = song.bounding_box()
@@ -52,8 +54,8 @@ with sync_playwright() as p:
     page.wait_for_timeout(80)
     assert song.is_visible() and not cosmos.is_visible(), 'briefly crossing another reference changed the note'
     page.wait_for_timeout(260)
-    assert cosmos.is_visible(), 'deliberately dwelling on another paragraph must still discover its note'
-    page.mouse.move(8, 8)
+    assert cosmos.is_visible(), 'deliberately dwelling near another trigger must still discover its note'
+    page.mouse.move(*nearby)
     page.wait_for_timeout(1000)
     assert cosmos.is_visible(), 'newly selected note must also remain open'
     page.locator('.site-head').click(position={'x': 2, 'y': 2})
