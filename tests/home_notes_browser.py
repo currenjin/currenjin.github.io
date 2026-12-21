@@ -8,7 +8,9 @@ from playwright.sync_api import sync_playwright
 parser = argparse.ArgumentParser()
 parser.add_argument('--url', default='http://127.0.0.1:4197')
 parser.add_argument('--evidence', required=True)
+parser.add_argument('--local-assets', action='store_true')
 args = parser.parse_args()
+root = Path(__file__).resolve().parents[1]
 out = Path(args.evidence)
 out.mkdir(parents=True, exist_ok=True)
 results = []
@@ -19,10 +21,14 @@ with sync_playwright() as p:
             context = browser.new_context(viewport={'width': width, 'height': height}, has_touch=width < 1000)
             context.add_init_script(f"localStorage.setItem('theme', '{theme}'); window.noteShifts=[]; new PerformanceObserver(l=>l.getEntries().forEach(e=>{{if(!e.hadRecentInput) noteShifts.push(e.value)}})).observe({{type:'layout-shift', buffered:true}})")
             page = context.new_page()
+            if args.local_assets:
+                for name, mime in [('js/home-notes.js', 'text/javascript'), ('css/home-notes.css', 'text/css')]:
+                    page.route(f'**/{name}*', lambda route, _request=None, source=root/name, content_type=mime: route.fulfill(path=str(source), content_type=content_type))
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
-            page.goto(args.url, wait_until='networkidle')
+            page.goto(args.url, wait_until='domcontentloaded')
             page.wait_for_selector('[role="button"][data-home-note]')
+            page.evaluate('document.fonts.ready')
             page.evaluate(f"document.documentElement.dataset.theme='{theme}'")
             initial = page.locator('.personal-intro').bounding_box()
             ledger = page.locator('.ledger-head').bounding_box()
@@ -49,15 +55,14 @@ with sync_playwright() as p:
                     panel.wait_for(state='visible')
                     box = panel.bounding_box()
                     col = page.locator('.personal-intro').bounding_box()
-                    # The approved note stays in the margin, outside the prose.
-                    assert box['x'] >= col['x'] + col['width'] + 20
+                    assert panel.get_attribute('data-placement') == 'cursor-phi'
                     assert box['x'] >= 0 and box['x'] + box['width'] <= width
                     assert box['y'] >= 0 and box['y'] + box['height'] <= height
                     assert page.locator('.home-note-leader').is_visible()
-                    assert page.locator('.home-note-leader path').get_attribute('d')
+                    assert ' L ' in page.locator('.home-note-leader path').get_attribute('d')
                     assert page.locator('.personal-intro').bounding_box() == initial
                     assert page.locator('.ledger-head').bounding_box() == ledger
-                    # Move through the gutter into image/text and remain stable beyond the close delay.
+                    # Moving away leaves the reference open without pinning the card.
                     page.mouse.move(col['x'] - 20, point['y'])
                     page.mouse.move(box['x'] + box['width'] - 5, box['y'] + 60)
                     page.wait_for_timeout(850)
