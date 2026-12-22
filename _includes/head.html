@@ -6,7 +6,7 @@
   {% include theme-boot.html %}
   {% include seo-meta.html %}
 {% if page.refresh_url %}  <meta http-equiv="refresh" content="0; url={{ page.refresh_url | prepend: site.baseurl }}">
-{% endif %}  <link rel="stylesheet" href="{{ '/css/main.css?v=reading-8' | prepend: site.baseurl }}">
+{% endif %}  <link rel="stylesheet" href="{{ '/css/main.css?v=reading-9' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/css/disclosure.css?v=20261006-2' | prepend: site.baseurl }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | prepend: site.baseurl }}">
   <link rel="icon" type="image/x-icon" href="{{ '/resource/icon/favicon.ico?v=20261028' | prepend: site.baseurl }}">
@@ -27,7 +27,7 @@
     document.documentElement.classList.add('review-gallery-pending');
     document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('review-gallery-pending'));
   </script>
-  <script defer src="{{ '/js/reviews.js?v=review-controls-3' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/js/reviews.js?v=review-controls-4' | prepend: site.baseurl }}"></script>
 {% endif %}
   <script defer src="{{ '/js/code-copy.js' | prepend: site.baseurl }}"></script>
   <script defer src="{{ '/js/heading-anchor.js' | prepend: site.baseurl }}"></script>
