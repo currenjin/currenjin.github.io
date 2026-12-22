@@ -14,6 +14,7 @@ class ReviewFiltersTest < Minitest::Test
   end
   LAYOUT = File.read(File.join(ROOT, '_layouts/reviews.html'), encoding: 'UTF-8')
   CARD = File.read(File.join(ROOT, '_includes/review-card.html'), encoding: 'UTF-8')
+  DETAIL = File.read(File.join(ROOT, '_layouts/review.html'), encoding: 'UTF-8').sub(/\A---\n.*?^---\n/m, '')
 
   def site(data = DATA)
     { 'data' => data, 'reviews' => [], 'baseurl' => '' }
@@ -28,6 +29,19 @@ class ReviewFiltersTest < Minitest::Test
   def card(attributes)
     review = { 'title' => '작품', 'url' => '/reviews/1/', 'content' => '' }.merge(attributes)
     Liquid::Template.parse(CARD).render!('site' => site, 'include' => { 'review' => review })
+  end
+
+  def detail(attributes)
+    page = { 'title' => '작품', 'url' => '/reviews/1/' }.merge(attributes)
+    Liquid::Template.parse(DETAIL).render!('site' => site, 'page' => page, 'content' => '')
+  end
+
+  def card_label(html)
+    html[/<p class="review-archive-kind">(.*?)<\/p>/, 1]
+  end
+
+  def detail_label(html)
+    html[/<p class="eyebrow">(.*?)<\/p>/, 1]
   end
 
   def test_kind_buttons_keep_their_exact_markup_and_order
@@ -53,22 +67,41 @@ class ReviewFiltersTest < Minitest::Test
     assert_equal %w[all], buttons('status', data).scan(/data-review-filter="([^"]+)"/).flatten
   end
 
-  def test_cards_keep_their_filter_kind_and_visible_media_kind
-    { 'book' => 'book', 'music' => 'music', 'webtoon' => 'webtoon',
-      'movie' => 'video', 'tv' => 'video', 'animation' => 'video',
-      'game' => 'other', 'exhibition' => 'other', 'other' => 'other',
-      nil => 'other', '' => 'other', 'podcast' => 'podcast', 'video' => 'video' }.each do |type, expected|
+  def test_media_labels_are_localized_without_changing_filter_keys
+    { 'book' => %w[book 책], 'music' => %w[music 음악], 'webtoon' => %w[webtoon 웹툰],
+      'movie' => %w[video 영화], 'tv' => %w[video TV], 'animation' => %w[video 애니메이션],
+      'game' => %w[other 게임], 'exhibition' => %w[other 전시], 'other' => %w[other 기타],
+      nil => %w[other 기타], '' => %w[other 기타],
+      'podcast' => %w[podcast 기타], 'video' => %w[video 기타] }.each do |type, (key, label)|
       html = card('type' => type)
-      assert_includes html, %(data-kind="#{expected}"), type.inspect
-      visible = type.to_s.empty? ? 'other' : type
-      assert_includes html, %(<p class="review-archive-kind">#{visible} record</p>), type.inspect
+      assert_includes html, %(data-kind="#{key}"), type.inspect
+      assert_equal "#{label} 기록", card_label(html), type.inspect
+      assert_equal "#{label} / 기록", detail_label(detail('type' => type)), type.inspect
     end
   end
 
-  def test_unknown_or_missing_status_is_other
-    { 'finished' => 'finished', 'reading' => 'reading', 'want' => 'want',
-      'other' => 'other', 'paused' => 'other', '' => 'other', nil => 'other' }.each do |status, expected|
-      assert_includes card('status' => status), %(data-status="#{expected}"), status.inspect
+  def test_status_labels_are_localized_without_changing_filter_keys
+    { 'finished' => %w[finished 완료], 'reading' => %w[reading 진행중], 'want' => %w[want 예정],
+      'other' => %w[other 기록], 'paused' => %w[other 기록],
+      '' => %w[other 기록], nil => %w[other 기록] }.each do |status, (key, label)|
+      review = { 'type' => 'music', 'status' => status }
+      html = card(review)
+      assert_includes html, %(data-status="#{key}"), status.inspect
+      assert_equal "음악 #{label}", card_label(html), status.inspect
+      assert_equal "음악 / #{label}", detail_label(detail(review)), status.inspect
+    end
+  end
+
+  def test_completion_date_replaces_the_status_label_only_on_cards
+    { 'finished' => %w[finished 완료], 'paused' => %w[other 기록], nil => %w[other 기록] }.each do |status, (key, label)|
+      review = { 'type' => 'music', 'status' => status, 'end_date' => '2024-03-05' }
+      html = card(review)
+      assert_includes html, %(data-end-date="2024-03-05" data-kind="music" data-status="#{key}"), status.inspect
+      assert_equal '음악 2024.03.05', card_label(html), status.inspect
+
+      page = detail(review)
+      assert_equal "음악 / #{label}", detail_label(page), status.inspect
+      assert_equal '2024.03.05', page[/<p class="byline">(.*?)<\/p>/, 1].strip, status.inspect
     end
   end
 
