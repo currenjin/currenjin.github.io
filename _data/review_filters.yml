@@ -1,0 +1,25 @@
+# 리뷰 목록 필터의 순서·이름·분류. 개별 매체 이름은 review_types.yml에서 관리한다.
+# members에 없는 매체는 원래 값을, statuses에 없는 상태는 other를 쓴다.
+groups:
+  - id: book
+    label: 책
+    members: [book]
+  - id: music
+    label: 음악
+    members: [music]
+  - id: video
+    label: 영상
+    members: [movie, tv, animation]
+  - id: webtoon
+    label: 웹툰
+    members: [webtoon]
+  - id: other
+    label: 기타
+    members: [game, exhibition, other]
+statuses:
+  - id: finished
+    label: 완료
+  - id: reading
+    label: 진행중
+  - id: want
+    label: 예정

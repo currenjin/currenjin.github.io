@@ -10,18 +10,16 @@ layout: default
   <section class="review-type-controls" aria-label="리뷰 필터" data-review-strip>
     <div class="filters" aria-label="매체" data-review-filter-group="kind">
       <button class="filter" data-review-filter="all" aria-pressed="true">전체</button>
-      <button class="filter" data-review-filter="book" aria-pressed="false">책</button>
-      <button class="filter" data-review-filter="music" aria-pressed="false">음악</button>
-      <button class="filter" data-review-filter="video" aria-pressed="false">영상</button>
-      <button class="filter" data-review-filter="webtoon" aria-pressed="false">웹툰</button>
-      <button class="filter" data-review-filter="other" aria-pressed="false">기타</button>
+      {%- for filter_group in site.data.review_filters.groups %}
+      <button class="filter" data-review-filter="{{ filter_group.id }}" aria-pressed="false">{{ filter_group.label }}</button>
+      {%- endfor %}
     </div>
     <div class="review-list-tools">
       <div class="filters" aria-label="상태" data-review-filter-group="status">
         <button class="filter" data-review-filter="all" aria-pressed="true">전체</button>
-        <button class="filter" data-review-filter="finished" aria-pressed="false">완료</button>
-        <button class="filter" data-review-filter="reading" aria-pressed="false">진행중</button>
-        <button class="filter" data-review-filter="want" aria-pressed="false">예정</button>
+        {%- for filter_status in site.data.review_filters.statuses %}
+        <button class="filter" data-review-filter="{{ filter_status.id }}" aria-pressed="false">{{ filter_status.label }}</button>
+        {%- endfor %}
       </div>
       <div class="review-search-tools">
         <select class="review-sort" data-review-sort aria-label="리뷰 정렬" title="완료일 기준, 날짜 없는 기록은 마지막">

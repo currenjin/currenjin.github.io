@@ -154,14 +154,41 @@ function fixture(rows = records) {
   stage.hidden=true; stage.offsetHeight=880;
   const cards=rows.map(r=>{const card=element();card.dataset={kind:r.kind,status:r.status,writing:String(!!r.note)}; const title=element(r.title),author=element(r.author), link=element();link.href=r.url;const image=element();image.parentElement=element();image.src=r.image;image.alt=r.title+' 표지';const note=element(r.note), rating=element(r.rating);card.map={'.review-archive-title': title, '.review-archive-meta': author, '.review-archive-link':link, 'img.review-archive-cover':r.image?image:null, '.review-archive-note':note, '.review-archive-kind':element(r.kind), '.review-archive-rating':rating}; return card;});
   const kind=element(), status=element();kind.dataset.reviewFilterGroup='kind';status.dataset.reviewFilterGroup='status';
-  const music=element();music.dataset.reviewFilter='music';const finished=element();finished.dataset.reviewFilter='finished';
-  kind.all={'[data-review-filter]':[music]};status.all={'[data-review-filter]':[finished]};
+  const kindButtons=[['all','전체'],['book','책'],['music','음악'],['video','영상'],['webtoon','웹툰'],['other','기타']].map(([id,label])=>{const button=element(label);button.dataset.reviewFilter=id;return button;});
+  const music=kindButtons.find(b=>b.dataset.reviewFilter==='music');const finished=element('완료');finished.dataset.reviewFilter='finished';
+  kind.all={'[data-review-filter]':kindButtons};status.all={'[data-review-filter]':[finished]};
   page.map={'[data-review-stage]':stage,'[data-review-stage-inner]':inner,'[data-review-copy]':copy,'[data-review-artwork]':artwork,'[data-review-selectors]':dots,'[data-review-prev]':prev,'[data-review-next]':next,'[data-review-count]':count,'[data-empty]':empty,'[data-review-search]':search,'[data-review-strip]':strip};
   page.all={'[data-filter-item]':cards,'[data-review-filter-group]':[kind,status]};
   const media={matches:false,addEventListener(k,fn){this.change=fn;}}, events={};
   const env={document:{createElement:tag=>Object.assign(element(),{tagName:tag.toUpperCase()}),querySelector:()=>head},innerWidth:1440,matchMedia:()=>media,addEventListener(k,fn){events[k]=fn;},requestAnimationFrame:fn=>fn(), getComputedStyle:()=>({})};
-  return {page,stage,inner,head,strip,copy,artwork,dots,prev,next,count,empty,search,cards,music,finished,media,events,env};
+  return {page,stage,inner,head,strip,copy,artwork,dots,prev,next,count,empty,search,cards,kind,kindButtons,music,finished,media,events,env};
 }
+const kicker = f => f.copy.children.find(c => c.className === 'review-scene-kicker').textContent;
+
+test('scene group names keep the current labels, with unknown and "all" kinds shown as other', () => {
+  for (const [kind, label] of [['book', '책'], ['music', '음악'], ['video', '영상'], ['webtoon', '웹툰'], ['other', '기타'], ['podcast', '기타'], ['all', '기타']]) {
+    const f = fixture([{...records[0], kind}]); gallery().mount(f.page, f.env);
+    assert.equal(kicker(f), `${label} / 감상문`, kind);
+  }
+});
+
+test('scene group names come from the kind filter buttons', () => {
+  const f = fixture();
+  f.music.textContent = '\n  바뀐 음악 이름  ';
+  gallery().mount(f.page, f.env);
+  assert.equal(kicker(f), '바뀐 음악 이름 / 감상문');
+  const unknown = fixture([{...records[0], kind: 'podcast'}]);
+  unknown.kindButtons.find(b => b.dataset.reviewFilter === 'other').textContent = '바뀐 기타';
+  gallery().mount(unknown.page, unknown.env);
+  assert.equal(kicker(unknown), '바뀐 기타 / 감상문');
+});
+
+test('an unknown kind keeps the other label when no filter buttons exist', () => {
+  const f = fixture([{...records[0], kind: 'podcast'}]);
+  f.page.all['[data-review-filter-group]'] = [];
+  gallery().mount(f.page, f.env);
+  assert.equal(kicker(f), '기타 / 감상문');
+});
 
 function measuredFixture() {
   const f = fixture(), operations = [], observers = [];

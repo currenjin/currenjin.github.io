@@ -65,6 +65,13 @@
         rating: text(card, '.review-archive-rating')};
     });
     const state = createState(records);
+    const filterGroups = [...page.querySelectorAll('[data-review-filter-group]')].map(group => ({
+      key: group.dataset.reviewFilterGroup, buttons: [...group.querySelectorAll('[data-review-filter]')]}));
+    // "all" is a control, not a group name.
+    const groupLabels = new Map(filterGroups.filter(group => group.key === 'kind')
+      .flatMap(group => group.buttons)
+      .filter(button => button.dataset.reviewFilter !== 'all')
+      .map(button => [button.dataset.reviewFilter, button.textContent.trim()]));
     const stage = find('[data-review-stage]'), inner = find('[data-review-stage-inner]');
     const copy = find('[data-review-copy]'), artwork = find('[data-review-artwork]');
     const dots = find('[data-review-selectors]'), prev = find('[data-review-prev]'), next = find('[data-review-next]');
@@ -140,9 +147,9 @@
       if (!record) return;
       const title = make('h2', 'review-scene-title', record.title);
       const metadata = make('p', 'review-scene-meta', record.author);
-      const labels = {book: '책', music: '음악', video: '영상', webtoon: '웹툰', other: '기타'};
+      const groupLabel = groupLabels.get(record.kind) || groupLabels.get('other') || '기타';
       const writing = record.card.dataset.writing === 'true';
-      copy.append(make('p', 'review-scene-kicker', `${labels[record.kind] || labels.other} / ${writing ? '감상문' : '기록'}`), title, metadata);
+      copy.append(make('p', 'review-scene-kicker', `${groupLabel} / ${writing ? '감상문' : '기록'}`), title, metadata);
       if (record.note) copy.append(make('p', 'review-scene-note', record.note));
       const link = make('a', 'review-scene-read', writing ? '감상 읽기 ↗' : '기록 보기 ↗');
       link.href = record.url;
@@ -190,10 +197,9 @@
       dots.replaceChildren(...selectors);
       showScene();
     }
-    page.querySelectorAll('[data-review-filter-group]').forEach(group => {
-      const buttons = [...group.querySelectorAll('[data-review-filter]')];
+    filterGroups.forEach(({key, buttons}) => {
       buttons.forEach(button => button.addEventListener('click', () => {
-        state.filter(group.dataset.reviewFilterGroup, button.dataset.reviewFilter);
+        state.filter(key, button.dataset.reviewFilter);
         buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
         render();
       }));
