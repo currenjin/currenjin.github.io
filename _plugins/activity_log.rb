@@ -28,6 +28,18 @@ module ActivityLog
       item = { 'id'=>row['id'], 'date'=>day, 'date_precision'=>precision,
                'date_label'=>(precision == 'year' ? day : day[2..-1]), 'title'=>row['title'],
                'url'=>"/log/##{row['id']}" }
+      if row['category'] == 'career'
+        item['category'] = 'career'
+        finish = row['end_date']
+        if finish.nil? && row['ongoing'].equal?(true)
+          item['ongoing'] = true
+        elsif !row['ongoing'].equal?(true) && finish.is_a?(String) &&
+              finish.length == day.length && finish >= day &&
+              finish.match?(/\A[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?\z/)
+          year, month, date = finish.split('-').map(&:to_i)
+          item['end_date'] = finish if Date.valid_date?(year, month || 1, date || 1)
+        end
+      end
       if row['summary'].is_a?(String) && !row['summary'].strip.empty?
         item['summary'] = row['summary']
       end

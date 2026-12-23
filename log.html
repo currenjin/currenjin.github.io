@@ -3,10 +3,23 @@ layout: default
 title: Log
 permalink: /log/
 ---
+{% assign career_activities = site.activity_log | where: 'category', 'career' %}
+{% assign other_activities = site.activity_log | where_exp: 'activity', "activity.category != 'career'" %}
 <main id="main" class="activity-log">
   <header class="archive-index-intro"><p class="eyebrow">log</p><h1>해본 것</h1></header>
-  <div class="ledger-head"><span>date</span><span>type</span><span>title</span></div>
-  <div class="home-ledger">
-    {% for activity in site.activity_log %}{% include activity-log-row.html activity=activity %}{% else %}<p>아직 공개한 기록이 없습니다.</p>{% endfor %}
-  </div>
+  {% if career_activities.size > 0 %}
+  <section class="activity-group activity-group--career home-ledger">
+    <h2>경력</h2>
+    {% for activity in career_activities %}{% include activity-log-row.html activity=activity mode='archive' %}{% endfor %}
+  </section>
+  {% endif %}
+  {% if other_activities.size > 0 %}
+  <section class="activity-group home-ledger">
+    <h2>그 밖의 기록</h2>
+    {% for activity in other_activities %}{% include activity-log-row.html activity=activity mode='archive' %}{% endfor %}
+  </section>
+  {% endif %}
+  {% unless career_activities.size > 0 or other_activities.size > 0 %}
+  <p>아직 공개한 기록이 없습니다.</p>
+  {% endunless %}
 </main>

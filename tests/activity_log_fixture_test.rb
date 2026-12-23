@@ -44,6 +44,9 @@ Dir.mktmpdir('activity-log-fixture-', cache) do |tmp|
   ['Certification', 'Software Engineer', '1st Place', 'CEO & Co-Founder', 'Tech Lead, Freelancer', 'Network Engineer'].each_with_index do |result, i|
     entries << good.merge('id'=>"emphasis-#{i}", 'result'=>result, 'summary'=>nil)
   end
+  entries.find { |row| row['id']=='emphasis-1' }.merge!('category'=>'career', 'date'=>'2018-01', 'end_date'=>'2020-01')
+  entries.find { |row| row['id']=='emphasis-3' }.merge!('category'=>'career', 'date'=>'2022-01', 'ongoing'=>true)
+  entries.find { |row| row['id']=='emphasis-4' }.merge!('category'=>'career', 'date'=>'2020-01')
   public_count = 14 + invalid_results.size
   File.write(File.join(src, '_data/activity_log.yml'), entries.to_yaml)
   config = {'source'=>src, 'destination'=>File.join(tmp, 'site'), 'plugins'=>[], 'quiet'=>true,
@@ -89,6 +92,16 @@ Dir.mktmpdir('activity-log-fixture-', cache) do |tmp|
   raise 'Search date precision changed' unless search.find { |item| item['url']=='/log/#year-only' }['updated']=='2018' && search.find { |item| item['url']=='/log/#month-only' }['updated']=='2018-07'
   raise 'Home count includes excluded activity' unless home.include?("data-result-count>#{public_count} / #{public_count}</span>")
   raise 'Log archive not newest first' unless log.index('id="fixture-good"') < log.index('id="fixture-older"')
+  raise 'Log career grouping or order is wrong' unless log.index('>경력</h2>') < log.index('id="emphasis-3"') &&
+    log.index('id="emphasis-3"') < log.index('id="emphasis-4"') && log.index('id="emphasis-4"') < log.index('id="emphasis-1"') &&
+    log.index('id="emphasis-1"') < log.index('>그 밖의 기록</h2>') && log.index('>그 밖의 기록</h2>') < log.index('id="planned-2"')
+  raise 'Period endpoints not rendered as dates' unless log.include?('datetime="2018-01">2018.01</time>') && log.include?('datetime="2020-01">2020.01</time>')
+  raise 'Ongoing or unknown end missing' unless log.include?('현재') && log.include?('시작')
+  raise 'Log still emits type labels' if log.include?('<span class="kind">log</span>') || log.include?('<span>type</span>')
+  raise 'New period leaked into Home' if home.include?('>2018.01</time>') || home.include?('>2020.01</time>')
+  raise 'Home lost type cells' unless home.scan('<span class="kind">log</span>').size == public_count
+  raise 'Career period changed the public search contract' unless search.find { |item| item['url']=='/log/#emphasis-1' }['updated']=='2018-01' &&
+    search.none? { |item| item.key?('end_date') || item.key?('ongoing') || item.key?('category') }
   raise 'Log navigation not current' unless log.match?(%r{href="/log/" aria-current="page">log</a>})
   raise 'Activity became graph nodes' if graph.include?('LOG_FIXTURE')
   puts 'Activity fixture PASS: real Home/log/search expose future public activities, 11 excluded; strict source date precision; optional/invalid/escaped results; escaped text, projectless title, optional link, newest-first archive, current navigation, no graph nodes'

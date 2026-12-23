@@ -42,6 +42,8 @@
 
 - id: wemeet-mobility
   date: "2024-01"
+  category: career
+  ongoing: true
   public: true
   title: "WEMEET MOBILITY"
   result: Software Engineer
@@ -49,18 +51,24 @@
 
 - id: cosmic-connection
   date: "2022-10"
+  category: career
+  end_date: "2023-10"
   public: true
   title: "COSMIC CONNECTION"
   result: CEO & Co-Founder
 
 - id: cj-enm-chaeditor
   date: "2022-09"
+  category: career
+  end_date: "2022-12"
   public: true
   title: "CJ ENM CHAEDITOR"
   result: Tech Lead, Freelancer
 
 - id: trevari
   date: "2020-09"
+  category: career
+  end_date: "2022-09"
   public: true
   title: "TREVARI"
   result: Software Engineer
@@ -68,6 +76,8 @@
 
 - id: jointree
   date: "2019-02"
+  category: career
+  end_date: "2019-10"
   public: true
   title: "JOINTREE"
   result: Network Engineer

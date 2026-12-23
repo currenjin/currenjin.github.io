@@ -1,0 +1,69 @@
+/* Log archive only. Load after the main stylesheet. */
+.activity-log .activity-group + .activity-group {
+  margin-top:36px;
+  padding-top:28px;
+  border-top:1px solid var(--rule-strong);
+}
+
+.activity-log .activity-group > h2 {
+  margin:0 0 18px;
+  color:var(--ink);
+  font:600 13px/1.4 var(--sans);
+  letter-spacing:0;
+}
+
+/* The time column spans the former date and type columns, so titles keep their x position. */
+.activity-log .entry[data-kind="log"] {
+  grid-template-columns:154px minmax(0,760px);
+  row-gap:0;
+  margin-bottom:22px;
+}
+
+.activity-log .entry[data-kind="log"]:last-child { margin-bottom:0; }
+
+/* Linked rows keep their own box and share the same tracks as unlinked rows. */
+.activity-log .entry[data-kind="log"] > .entry-link {
+  grid-column:1 / -1;
+  grid-template-columns:inherit;
+  min-width:0;
+}
+
+.activity-log .entry[data-kind="log"] .date {
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  padding-inline-end:8px;
+  font-variant-numeric:tabular-nums;
+}
+
+.activity-log .entry[data-kind="log"] .activity-period { white-space:nowrap; }
+
+.activity-log .entry[data-kind="log"] .entry-title {
+  grid-column:2;
+  grid-row:1;
+}
+
+@media (max-width:700px) {
+  .activity-log .activity-group + .activity-group {
+    margin-top:30px;
+    padding-top:24px;
+  }
+
+  .activity-log .activity-group > h2 { margin-bottom:16px; }
+
+  .activity-log .entry[data-kind="log"] {
+    grid-template-columns:84px minmax(0,1fr);
+    margin-bottom:20px;
+  }
+
+  /* Start and end stack, with the tilde kept beside the end date. */
+  .activity-log .entry[data-kind="log"] .activity-period-start,
+  .activity-log .entry[data-kind="log"] .activity-period-end { display:block; }
+
+  /* Results stay beside the title when they fit and wrap only when they cannot. */
+  .activity-log .entry[data-kind="log"] .activity-result {
+    display:inline-block;
+    max-width:calc(100% - .55em);
+    white-space:normal;
+  }
+}

@@ -102,4 +102,25 @@ class ActivityLogTest < Minitest::Test
     url = 'https://github.com/currenjin/2026-10-daytona-hack-sprint'
     assert_equal url, prepare([entry('project_url'=>url)]).first['project_url']
   end
+
+  def test_only_explicit_career_records_expose_valid_periods
+    start = {'date'=>'2022-10', 'category'=>'career'}
+    current = prepare([entry(start.merge('ongoing'=>true))]).first
+    assert_equal 'career', current['category']
+    assert_equal true, current['ongoing']
+    ended = prepare([entry(start.merge('end_date'=>'2023-10'))]).first
+    assert_equal '2023-10', ended['end_date']
+    assert_equal '2022-10', ended['date']
+    [nil, '2022-09', '2022-13', '2023-02-30', '2024', '2023-1'].each do |value|
+      invalid = prepare([entry(start.merge('end_date'=>value, 'ongoing'=>'true'))]).first
+      refute invalid.key?('end_date'), value.inspect
+      refute invalid.key?('ongoing'), value.inspect
+    end
+    conflicting = prepare([entry(start.merge('end_date'=>'2023-10', 'ongoing'=>true))]).first
+    refute conflicting.key?('end_date')
+    refute conflicting.key?('ongoing')
+    ordinary = prepare([entry('end_date'=>'2027-01', 'ongoing'=>true)]).first
+    refute ordinary.key?('end_date')
+    refute ordinary.key?('ongoing')
+  end
 end

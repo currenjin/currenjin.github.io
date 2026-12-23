@@ -445,11 +445,7 @@ footer { padding:30px 26px; color:var(--muted); font:11px/1.5 var(--sans); }
   .reading-page .wiki-toc-toggle { padding-block:11px; }
   .reading-page .wiki-toc-toggle[aria-expanded="false"],.reading-page #markdown-toc { margin-bottom:28px; }
   .reading-page .wiki-toc-toggle + #markdown-toc::before { display:none; }
-  .activity-log .ledger-head,.activity-log .entry[data-kind="log"],.activity-log .entry[data-kind="log"] > .entry-link { grid-template-columns:64px minmax(0,1fr); }
-  .activity-log .ledger-head > span:first-child { display:block; grid-column:1; grid-row:1; }
-  .activity-log .ledger-head > span:nth-child(2),.activity-log .entry[data-kind="log"] .kind { display:none; }
-  .activity-log .ledger-head > span:nth-child(3),.activity-log .entry[data-kind="log"] .entry-title { grid-column:2; grid-row:1; }
-  .activity-log .entry[data-kind="log"] .date { grid-column:1; grid-row:1; }
+
   /* Keep the stars essay's opening image intact without filling the first screen. */
   .post-article .prose img[src*="1*BCEHVKfcyGtRQBg68tMofw.png"] { width:auto; max-width:100%; height:auto; max-height:52svh; }
   .wiki-article:not(.post-article) > .article-head { margin-top:18px; margin-bottom:16px; }
