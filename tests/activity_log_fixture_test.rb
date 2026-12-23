@@ -94,7 +94,7 @@ Dir.mktmpdir('activity-log-fixture-', cache) do |tmp|
   raise 'Log archive not newest first' unless log.index('id="fixture-good"') < log.index('id="fixture-older"')
   raise 'Log career grouping or order is wrong' unless log.index('>경력</h2>') < log.index('id="emphasis-3"') &&
     log.index('id="emphasis-3"') < log.index('id="emphasis-4"') && log.index('id="emphasis-4"') < log.index('id="emphasis-1"') &&
-    log.index('id="emphasis-1"') < log.index('>그 밖의 기록</h2>') && log.index('>그 밖의 기록</h2>') < log.index('id="planned-2"')
+    log.index('id="emphasis-1"') < log.index('>그외</h2>') && log.index('>그외</h2>') < log.index('id="planned-2"')
   raise 'Period endpoints not rendered as dates' unless log.include?('datetime="2018-01">2018.01</time>') && log.include?('datetime="2020-01">2020.01</time>')
   raise 'Ongoing or unknown end missing' unless log.include?('현재') && log.include?('시작')
   raise 'Log still emits type labels' if log.include?('<span class="kind">log</span>') || log.include?('<span>type</span>')

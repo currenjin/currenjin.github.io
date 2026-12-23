@@ -15,7 +15,7 @@ permalink: /log/
   {% endif %}
   {% if other_activities.size > 0 %}
   <section class="activity-group home-ledger">
-    <h2>그 밖의 기록</h2>
+    <h2>그외</h2>
     {% for activity in other_activities %}{% include activity-log-row.html activity=activity mode='archive' %}{% endfor %}
   </section>
   {% endif %}

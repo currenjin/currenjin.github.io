@@ -1,9 +1,10 @@
 /* Log archive only. Load after the main stylesheet. */
-.activity-log .activity-group + .activity-group {
-  margin-top:36px;
+.activity-log .activity-group {
   padding-top:28px;
   border-top:1px solid var(--rule-strong);
 }
+
+.activity-log .activity-group + .activity-group { margin-top:36px; }
 
 .activity-log .activity-group > h2 {
   margin:0 0 18px;
@@ -44,10 +45,8 @@
 }
 
 @media (max-width:700px) {
-  .activity-log .activity-group + .activity-group {
-    margin-top:30px;
-    padding-top:24px;
-  }
+  .activity-log .activity-group { padding-top:24px; }
+  .activity-log .activity-group + .activity-group { margin-top:30px; }
 
   .activity-log .activity-group > h2 { margin-bottom:16px; }
 

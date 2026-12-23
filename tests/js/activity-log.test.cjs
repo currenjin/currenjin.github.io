@@ -36,9 +36,13 @@ test('activity labels are regular weight unless explicitly marked as achievement
 
 test('dedicated log groups careers first without repeating the Home ledger type column', () => {
   const log = read('log.html');
-  assert.match(log, /<h2[^>]*>경력<\/h2>[\s\S]+<h2[^>]*>그 밖의 기록<\/h2>/);
+  assert.match(log, /<h2[^>]*>경력<\/h2>[\s\S]+<h2[^>]*>그외<\/h2>/);
   assert.doesNotMatch(log, /<span>type<\/span>/);
   assert.match(read('index.html'), /<span>type<\/span>/);
+});
+
+test('both Log sections get the same divider, including the first section', () => {
+  assert.match(read('css/activity-log.css'), /\.activity-log \.activity-group\s*\{[^}]*border-top:1px solid var\(--rule-strong\)/);
 });
 
 test('partial activity periods sort after precise records in their period without invented days', () => {
